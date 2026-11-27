@@ -1,3 +1,7 @@
+![AriTrainee mit MetaTrader 5](img/trainee-mt5.png)
+
+![AriTrainee](img/trainee-addons.jpg)
+
 # AriTrainee – Webseite
 
 Info- und Vorstellungsseite für **AriTrainee**, das Trading-Training-System von NovaMind Studios.
