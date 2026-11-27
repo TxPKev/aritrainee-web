@@ -1,5 +1,7 @@
 [![AriTrainee – Rundgang ansehen (Video, 45 s)](img/rundgang_video.jpg)](https://txpkev.github.io/aritrainee-web/video/AriTrainee_Rundgang.mp4)
 
+▶ English: [Watch the tour (45 s)](https://txpkev.github.io/aritrainee-web/video/AriTrainee_Tour_EN.mp4)
+
 ![AriTrainee mit MetaTrader 5](img/trainee-mt5.png)
 
 ![AriTrainee](img/trainee-addons.jpg)
