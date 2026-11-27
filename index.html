@@ -7,7 +7,8 @@
 <meta name="description" content="AriTrainee von NovaMind Studios: Trading-Training für Windows und MetaTrader 5. Dein Broker, deine Strategie, unser Framework – deterministisch, nachvollziehbar, ohne Abo.">
 <meta name="theme-color" content="#030305">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030305'/%3E%3Cpath d='M10 52 30 10h6l18 42h-9l-5-12H24l-5 12z' fill='none' stroke='%2300E5FF' stroke-width='4'/%3E%3Cpath d='M27 33h12' stroke='%23FF00FF' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap">
@@ -142,7 +143,8 @@ ul, ol { margin: 0; padding: 0; }
 .tb-in { display: flex; align-items: center; gap: 18px; min-height: var(--topbar-h); max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); position: relative; }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--c-text); font: 900 1.02rem/1 var(--f-display); letter-spacing: .16em; white-space: nowrap; }
 .logo:hover { text-decoration: none; }
-.logo svg { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 0 6px rgba(0,229,255,.5)); }
+.logo img { width: 36px; height: 36px; flex: none; border-radius: 8px; filter: drop-shadow(0 0 8px rgba(0, 229, 255, .35)); }
+.foot .logo img { width: 44px; height: 44px; border-radius: 10px; }
 .logo span b { color: var(--c-cyan); font-weight: 900; text-shadow: 0 0 14px rgba(0, 229, 255, .55); }
 .nav { display: flex; gap: 2px; }
 .nav a { color: var(--c-dim); font-size: var(--fs-s); font-weight: 500; padding: 8px 10px; border-radius: 6px; white-space: nowrap; }
@@ -286,7 +288,11 @@ ul, ol { margin: 0; padding: 0; }
 .feed-state { font: 500 var(--fs-xxs)/1.3 var(--f-mono); color: var(--c-mute); letter-spacing: .08em; margin-left: auto; }
 .feed-state b { color: var(--c-dim); font-weight: 700; }
 .stage { position: relative; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); }
-.stage.co-gutter { grid-template-columns: 224px minmax(0, 1fr); column-gap: 26px; padding-top: 104px; }
+/* Ab 1000 px: feste Entwurfsgröße, per transform auf Fensterbreite/-höhe skaliert (fitStage) */
+.stage-fit { position: relative; width: 100%; }
+.stage-fit.fit { overflow: hidden; }
+.stage-fit.fit > .stage { position: absolute; left: 50%; top: 0; width: var(--dw, 1180px); max-width: none; padding-inline: 0; transform-origin: 50% 0; transform: translateX(-50%) scale(var(--s, 1)); }
+.stage.co-gutter { grid-template-columns: 224px minmax(0, 1fr) 224px; column-gap: 26px; padding-top: 30px; }
 .stage.co-gutter > .rp-wrap { grid-column: 2; }
 .co-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 5; }
 .co-svg .ld { fill: none; stroke: rgba(0, 229, 255, .62); stroke-width: 1; }
@@ -309,8 +315,7 @@ ul, ol { margin: 0; padding: 0; }
 .stage.co-gutter .co-item.left .co-num { grid-column: 2; grid-row: 1 / span 2; }
 .stage.co-gutter .co-item.left .co-t, .stage.co-gutter .co-item.left .co-d { grid-column: 1; }
 .stage.co-gutter .co-item.left .co-t { grid-row: 1; } .stage.co-gutter .co-item.left .co-d { grid-row: 2; }
-.stage.co-gutter .co-item.top { width: 192px; }
-.stage.co-legend .co-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; margin-top: 26px; }
+.co-home .co-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; margin-top: 26px; }
 .co-markers { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 7; }
 .co-mk { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #001318; border: 1px solid var(--c-cyan); color: var(--c-cyan); font: 700 10px/18px var(--f-mono); text-align: center; box-shadow: 0 0 8px rgba(0, 229, 255, .45); }
 .stage.co-off .co-list, .stage.co-off .co-svg, .stage.co-off .co-markers { display: none; }
@@ -318,13 +323,35 @@ ul, ol { margin: 0; padding: 0; }
 .stage.co-off.co-gutter > .rp-wrap { grid-column: 1; }
 .rp-dims { height: 34px; }
 .stage:not(.co-gutter) .rp-dims, .stage.co-off .rp-dims { height: 8px; }
-.demo-note { text-align: center; font: 400 var(--fs-xxs)/1.4 var(--f-mono); letter-spacing: .08em; color: var(--c-mute); margin-top: 4px; }
+.demo-note { text-align: center; font: 400 var(--fs-xxs)/1.4 var(--f-mono); letter-spacing: .08em; color: var(--c-mute); margin-top: 6px; padding-inline: var(--gutter); }
+
+/* ---------- Echte Screenshots + Lightbox ---------- */
+.gal { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.gal li { min-width: 0; }
+.gal .feat { grid-column: span 2; }
+.gal figure { margin: 0; }
+.shot { display: block; width: 100%; padding: 0; border: 1px solid var(--c-line); border-radius: 4px; background: #05060A; cursor: zoom-in; position: relative; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.shot:hover { border-color: rgba(0, 229, 255, .6); box-shadow: 0 0 24px rgba(0, 229, 255, .15); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot::after { content: "⤢"; position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; display: grid; place-items: center; font-size: 14px; color: var(--c-cyan); background: rgba(3, 3, 5, .8); border: 1px solid rgba(0, 229, 255, .4); border-radius: 4px; }
+.gal .box .shot { aspect-ratio: 1600 / 855; }
+.gal .box .shot img { width: 100%; height: 100%; object-fit: contain; }
+.gal figcaption { margin-top: 9px; font: 400 var(--fs-xs)/1.5 var(--f-mono); color: var(--c-dim); letter-spacing: .02em; }
+.gal figcaption b { color: var(--c-cyan); font-weight: 700; margin-right: 6px; }
+@media (max-width: 899px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gal .feat { grid-column: 1 / -1; } .gal li:not(.feat) .shot { aspect-ratio: 1600 / 855; } .gal li:not(.feat) .shot img { height: 100%; object-fit: contain; } }
+@media (max-width: 560px) { .gal { grid-template-columns: minmax(0, 1fr); } .gal li .shot { aspect-ratio: auto !important; } .gal li .shot img { height: auto !important; } }
+.lb { padding: 0; border: 1px solid rgba(0, 229, 255, .45); background: #030305; color: var(--c-text); max-width: 96vw; max-height: 96vh; overflow: hidden; }
+.lb::backdrop { background: rgba(0, 0, 0, .84); }
+.lb img { display: block; width: auto; height: auto; max-width: 96vw; max-height: calc(96vh - 46px); }
+.lb-cap { padding: 10px 52px 12px 14px; font: 400 var(--fs-xs)/1.5 var(--f-mono); color: var(--c-dim); }
+.lb-x { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 1px solid rgba(0, 229, 255, .5); border-radius: 6px; background: rgba(3, 3, 5, .85); color: var(--c-cyan); font-size: 16px; cursor: pointer; }
+.lb-x:hover { background: rgba(0, 229, 255, .15); }
 @media (max-width: 480px) { .demo-note { font-size: 10px; letter-spacing: 0; } }
 
 /* Replik des Trainee-Fensters */
 #rp { --cut: 45px; --cut-bw: 30px; --cut-bh: 11px; --fi-bg: #000; font-family: "Segoe UI", var(--f-body); color: #E8E8E8; user-select: none; -webkit-user-select: none; }
-#rp .fi { padding: 12px 16px 16px; background: radial-gradient(120% 60% at 50% 0%, #05070c, #000 60%); }
-.rp-head { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 34px 0 6px; }
+#rp .fi { padding: 10px 14px 14px; background: radial-gradient(120% 60% at 50% 0%, #05070c, #000 60%); }
+.rp-head { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 34px 0 6px; }
 .rp-title { font: italic 700 19px/1 "Segoe UI", var(--f-body); color: var(--c-cyan); letter-spacing: .02em; text-shadow: 0 0 14px rgba(0, 229, 255, .45); }
 .rp-sub { font: italic 400 13px/1 "Segoe UI", var(--f-body); color: var(--c-dim); white-space: nowrap; }
 .rp-sp { flex: 1; }
@@ -337,7 +364,7 @@ ul, ol { margin: 0; padding: 0; }
 .rp-dock[aria-pressed="true"] { color: var(--c-green); border-color: var(--c-green); background: rgba(0, 255, 136, .22); }
 .rp-win { display: flex; gap: 14px; color: var(--c-dim); font-size: 14px; margin-left: 6px; }
 .rp-win .x { color: var(--c-red); }
-.rp-body { display: flex; gap: 10px; align-items: stretch; margin-top: 8px; }
+.rp-body { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
 .rp-col { position: relative; background: var(--c-card); border: 1px solid var(--c-line); border-radius: 6px; }
 .rp-collapse { position: absolute; top: 4px; right: 4px; width: 20px; height: 18px; padding: 0; border: 1px solid var(--c-line); border-radius: 4px; background: #05060A; color: var(--c-cyan); font: 700 12px/14px "Segoe UI", sans-serif; cursor: pointer; z-index: 3; }
 .rp-collapse:hover { border-color: var(--c-cyan); background: #00202A; }
@@ -377,37 +404,37 @@ ul, ol { margin: 0; padding: 0; }
 .pop .pc { display: inline-block; margin-top: 8px; font: 700 11px/1 "Segoe UI", sans-serif; color: var(--c-cyan); }
 
 /* Trading Panel */
-.rp-panel { width: 348px; flex: none; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 6px; --pc: #0D0D0D; --pb: #333333; }
+.rp-panel { width: 348px; flex: none; padding: 8px 10px 8px; display: flex; flex-direction: column; gap: 5px; --pc: #0D0D0D; --pb: #333333; }
 .tp-head { text-align: center; font: 700 10.5px/1.2 "Segoe UI", sans-serif; color: var(--c-gold); letter-spacing: 2px; padding-right: 20px; }
 .tp-card { background: var(--pc); border: 1px solid var(--pb); border-radius: 10px; }
-.tp-mode { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 12px; border-radius: 8px; transition: background-color .3s, border-color .3s; }
+.tp-mode { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 12px; border-radius: 8px; transition: background-color .3s, border-color .3s; }
 .tp-mode b { font: 700 12.5px/1 "Segoe UI", sans-serif; color: var(--c-gold); }
 .tp-mode span { font: 700 11px/1 var(--f-mono); }
 .tp-mode.exit { background: #1A1005; border-color: rgba(255, 184, 108, .38); }
 .tp-mode.exit b { color: var(--c-orange); }
-.tp-gauge { padding: 9px 13px 8px; border-width: 2px; border-radius: 12px; transition: background-color .4s, border-color .4s; }
+.tp-gauge { padding: 7px 12px 6px; border-width: 2px; border-radius: 12px; transition: background-color .4s, border-color .4s; }
 .g-row { display: flex; align-items: center; gap: 10px; }
 .g-tl { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .g-title { font: 700 10.5px/1.2 "Segoe UI", sans-serif; color: var(--c-gold); letter-spacing: 1.6px; white-space: nowrap; }
 .g-mix { font: 400 10px/1.2 var(--f-mono); color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .g-dir { font: 700 16px/1 "Segoe UI", sans-serif; color: #888; }
-.g-pct { font: 700 28px/1 "Segoe UI", sans-serif; color: #E8E8E8; min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
-.g-bar { position: relative; height: 16px; margin-top: 7px; background: #111; border: 1px solid var(--pb); border-radius: 8px; overflow: hidden; }
+.g-pct { font: 700 26px/1 "Segoe UI", sans-serif; color: #E8E8E8; min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+.g-bar { position: relative; height: 14px; margin-top: 6px; background: #111; border: 1px solid var(--pb); border-radius: 8px; overflow: hidden; }
 .g-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: linear-gradient(90deg, rgba(0, 229, 255, .27), var(--c-cyan), rgba(0, 229, 255, .27)); transition: width .6s var(--ease); }
 .g-bar u { position: absolute; top: -2px; bottom: -2px; left: 35%; width: 0; border-left: 1px dashed rgba(0, 255, 136, .6); }
-.g-status { text-align: center; font: 400 12.5px/1.2 "Segoe UI", sans-serif; color: #888; margin-top: 6px; min-height: 16px; }
+.g-status { text-align: center; font: 400 12.5px/1.2 "Segoe UI", sans-serif; color: #888; margin-top: 4px; min-height: 16px; }
 .tp-gauge[data-lvl="3"] { background: #0A1A10; border-color: var(--c-green); }
 .tp-gauge[data-lvl="2"] { background: #1A1A0A; border-color: var(--c-gold); }
 .tp-gauge[data-lvl="1"] { background: #0A0A14; border-color: var(--c-cyan); }
 .tp-gauge[data-lvl="3"] .g-status { color: var(--c-green); font-weight: 700; font-size: 15px; }
 .tp-gauge[data-lvl="2"] .g-status { color: var(--c-gold); }
 .tp-gauge[data-lvl="1"] .g-status { color: var(--c-cyan); }
-.tp-price { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border-left: 4px solid var(--c-gold); }
+.tp-price { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-left: 4px solid var(--c-gold); }
 .tp-price .sym { font: 700 15.5px/1 "Segoe UI", sans-serif; color: var(--c-gold); margin-right: auto; }
 .tp-price .bid { font: 700 13px/1 var(--f-mono); color: var(--c-green); font-variant-numeric: tabular-nums; }
 .tp-price .ask { font: 700 13px/1 var(--f-mono); color: var(--c-red); font-variant-numeric: tabular-nums; }
 .tp-price .sep { color: #888; }
-.tp-posx { padding: 7px 12px 7px; display: flex; flex-direction: column; gap: 5px; transition: background-color .3s, border-color .3s; }
+.tp-posx { padding: 5px 12px; display: flex; flex-direction: column; gap: 4px; transition: background-color .3s, border-color .3s; }
 .px-row { display: flex; align-items: baseline; gap: 14px; }
 .px-row div { display: flex; flex-direction: column; }
 .px-row div:last-child { margin-left: auto; text-align: right; }
@@ -426,7 +453,7 @@ ul, ol { margin: 0; padding: 0; }
 .tp-lbl { font: 700 10.5px/1 "Segoe UI", sans-serif; letter-spacing: 2px; color: var(--c-gold); margin-top: 3px; }
 .tp-lbl.cy { color: #00FFFF; }
 .tp-cards, .tp-exp { display: flex; flex-direction: column; gap: 5px; }
-.gc { height: 46px; padding: 5px 10px 5px 10px; border-left: 4px solid var(--gc, #333); display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: border-color .3s; }
+.gc { height: 42px; padding: 5px 10px 5px 10px; border-left: 4px solid var(--gc, #333); display: flex; flex-direction: column; justify-content: center; gap: 4px; transition: border-color .3s; }
 .gc-r1 { display: flex; align-items: center; gap: 7px; }
 .gc-i { width: 16px; font: 700 13px/1 var(--f-mono); color: var(--c-gold); }
 .gc-n { font: 700 12px/1 "Segoe UI", sans-serif; color: #E8E8E8; margin-right: auto; white-space: nowrap; }
@@ -442,28 +469,28 @@ ul, ol { margin: 0; padding: 0; }
 .xc-col { display: flex; flex-direction: column; min-width: 0; }
 .xc-t { font: 400 8.5px/1.2 "Segoe UI", sans-serif; color: #888; letter-spacing: 1px; }
 .xc-v { font: 700 12.5px/1.25 "Segoe UI", sans-serif; color: #E8E8E8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.x-pat { height: 38px; }
+.x-pat { height: 34px; }
 .x-pat .x-div { margin-left: auto; font: 400 10.5px/1.2 "Segoe UI", sans-serif; color: var(--c-orange); white-space: nowrap; }
-.x-ea { height: 50px; --xc: var(--c-purple); flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; }
+.x-ea { height: 46px; --xc: var(--c-purple); flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; }
 .x-ea .r1 { display: flex; align-items: center; gap: 10px; }
 .x-ea .ea-d { margin-left: auto; font: 700 12.5px/1 "Segoe UI", sans-serif; color: #888; }
 .x-ea .ea-s { font: 700 15px/1 var(--f-mono); color: #E8E8E8; min-width: 44px; text-align: right; }
 .x-ea .ea-bar { height: 6px; background: #1A1A1A; border: 1px solid #333; border-radius: 3px; overflow: hidden; }
 .x-ea .ea-bar i { display: block; height: 100%; width: 0; background: #888; transition: width .5s var(--ease), background-color .3s; }
 .x-ea .ea-why { font: 400 9.5px/1.2 var(--f-mono); color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.x-reg { height: 38px; --xc: #888; justify-content: space-between; }
-.tp-log { min-height: 58px; max-height: 58px; overflow: hidden; padding: 6px 9px; font: 400 10.5px/1.35 var(--f-mono); color: #888; }
+.x-reg { height: 34px; --xc: #888; justify-content: space-between; }
+.tp-log { min-height: 50px; max-height: 50px; overflow: hidden; padding: 6px 9px; font: 400 10.5px/1.35 var(--f-mono); color: #888; }
 .tp-log p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tp-log p.g { color: var(--c-green); } .tp-log p.r { color: var(--c-red); } .tp-log p.o { color: var(--c-orange); } .tp-log p.c { color: var(--c-cyan); }
 .tp-log p:first-child { animation: logIn .4s var(--ease); }
 @keyframes logIn { from { opacity: 0; transform: translateY(-4px); } }
 .tp-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 2px; }
-.tb { height: 28px; background: var(--pc); border: 1px solid; border-radius: 6px; font: 700 10px/1 "Segoe UI", sans-serif; cursor: pointer; padding: 0 2px; white-space: nowrap; }
+.tb { height: 26px; background: var(--pc); border: 1px solid; border-radius: 6px; font: 700 10px/1 "Segoe UI", sans-serif; cursor: pointer; padding: 0 2px; white-space: nowrap; }
 .tb.b { color: var(--c-green); border-color: rgba(0, 255, 136, .25); } .tb.b:hover { border-color: var(--c-green); }
 .tb.s { color: var(--c-red); border-color: rgba(255, 68, 102, .25); } .tb.s:hover { border-color: var(--c-red); }
 .tb.c { color: var(--c-orange); border-color: rgba(255, 184, 108, .25); } .tb.c:hover { border-color: var(--c-orange); }
 .tb.z { color: #00FFFF; border-color: rgba(0, 255, 255, .25); } .tb.z:hover { border-color: #00FFFF; }
-.tp-arm { height: 36px; background: var(--pc); color: var(--c-gold); border: 1px solid var(--pb); border-radius: 12px; font: 400 12.5px/1 "Segoe UI", sans-serif; cursor: pointer; }
+.tp-arm { height: 32px; background: var(--pc); color: var(--c-gold); border: 1px solid var(--pb); border-radius: 12px; font: 400 12.5px/1 "Segoe UI", sans-serif; cursor: pointer; }
 .tp-arm:hover { border-color: var(--c-gold); }
 .tp-arm[aria-pressed="true"] { background: #1A0505; color: var(--c-red); border: 2px solid var(--c-red); font-weight: 700; }
 .tp-stat { text-align: center; font: 400 10.5px/1.3 var(--f-mono); color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -658,7 +685,7 @@ ul, ol { margin: 0; padding: 0; }
 .pc-k { font: 500 var(--fs-xxs)/1 var(--f-mono); color: var(--c-mute); letter-spacing: .16em; text-transform: uppercase; }
 .pc-n { font-size: 1.12rem; letter-spacing: .1em; text-transform: uppercase; }
 .pc-p { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.pc-p strong { font: 900 clamp(2.4rem, 2rem + 1.4vw, 3.2rem)/1 var(--f-display); color: var(--c-text); }
+.pc-p strong { font: 700 clamp(2.1rem, 1.8rem + 1.1vw, 2.8rem)/1 var(--f-mono); color: var(--c-text); letter-spacing: -.01em; white-space: nowrap; }
 .pc-p span { font: 600 var(--fs-s)/1.2 var(--f-mono); color: var(--c-dim); }
 .pc-p s { font: 500 var(--fs-xs)/1.2 var(--f-mono); color: var(--c-mute); }
 .pc-d { font-size: var(--fs-s); color: var(--c-dim); }
@@ -679,8 +706,9 @@ ul, ol { margin: 0; padding: 0; }
 .dl h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); }
 .dl p { color: var(--c-dim); margin-top: 12px; }
 .req { list-style: none; display: flex; flex-direction: column; gap: 10px; font: 500 var(--fs-s)/1.4 var(--f-mono); color: var(--c-text2); }
-.req li { display: flex; gap: 12px; padding: 10px 14px; border: 1px solid var(--c-line); background: rgba(0, 0, 0, .35); }
-.req li b { color: var(--c-cyan); min-width: 74px; font-weight: 700; }
+.req li { display: grid; grid-template-columns: minmax(7.5rem, max-content) minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--c-line); background: rgba(0, 0, 0, .35); }
+.req li b { color: var(--c-cyan); font-weight: 700; }
+@media (max-width: 520px) { .req li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- News ---------- */
 .news-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; list-style: none; }
@@ -711,8 +739,9 @@ ul, ol { margin: 0; padding: 0; }
 /* ---------- Bewegung reduzieren ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .frame.run, .nebula, .floor, .pulse-track, .caret, .badge.live::before, .lc-dot::after, .nw .sk { animation: none !important; }
-  .pulse-v { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .frame.run, .nebula, .floor, .caret, .badge.live::before, .lc-dot::after, .nw .sk { animation: none !important; }
+  /* Laufband ausdrücklich gewünscht: läuft auch hier, nur langsamer (Pause per Maus/Fokus) */
+  .pulse-track { animation-name: marquee !important; animation-duration: calc(var(--marquee-s, 80s) * 1.5) !important; animation-iteration-count: infinite !important; animation-timing-function: linear !important; }
   .js .rv { opacity: 1; transform: none; }
 }
 </style>
@@ -727,7 +756,7 @@ ul, ol { margin: 0; padding: 0; }
 <header class="topbar">
   <div class="tb-in">
     <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 15 5h2l10 22" fill="none" stroke="#00E5FF" stroke-width="2.2"/><path d="M10 19h12" stroke="#FF00FF" stroke-width="2.2"/><ellipse cx="16" cy="17" rx="14.5" ry="5" fill="none" stroke="rgba(0,229,255,.5)" stroke-width="1" transform="rotate(-18 16 17)"/></svg>
+      <img src="img/ari-logo.png" width="36" height="36" alt="">
       <span><b>ARI</b>TRAINEE</span>
     </a>
     <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
@@ -804,6 +833,8 @@ ul, ol { margin: 0; padding: 0; }
     </div>
   </div>
 
+  <!-- Bühne: wird auf großen Bildschirmen als Ganzes auf die Fensterhöhe skaliert (siehe fitStage) -->
+  <div class="stage-fit" id="stage-fit">
   <div class="stage co-legend" id="stage">
     <svg class="co-svg" id="co-svg" aria-hidden="true"></svg>
     <div class="co-markers" id="co-markers" aria-hidden="true"></div>
@@ -884,17 +915,35 @@ ul, ol { margin: 0; padding: 0; }
         </div>
       </div>
       <div class="rp-dims" aria-hidden="true"></div>
-      <p class="demo-note" id="demo-note"></p>
     </div>
-    <ol class="co-list" id="co-list" aria-label="Erklärungen zur Vorschau"></ol>
   </div>
+  </div>
+  <p class="demo-note" id="demo-note"></p>
+  <div class="wrap co-home" id="co-home"><ol class="co-list" id="co-list" aria-label="Erklärungen zur Vorschau"></ol></div>
+</section>
+
+<!-- ================= ECHTE SCREENSHOTS ================= -->
+<section class="section" id="screens" aria-labelledby="sc-title">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="kicker"><span class="no">02</span><span data-copy="screens.kicker"></span></p>
+      <h2 id="sc-title" data-copy="screens.titel"></h2>
+      <p class="sec-intro" data-copy="screens.intro"></p>
+    </header>
+    <ul class="gal" id="gal"></ul>
+  </div>
+  <dialog class="lb" id="lb" aria-labelledby="lb-cap">
+    <button type="button" class="lb-x" id="lb-x" aria-label="Schließen">✕</button>
+    <img id="lb-img" alt="" width="1600" height="855">
+    <p class="lb-cap" id="lb-cap"></p>
+  </dialog>
 </section>
 
 <!-- ================= FUNKTIONEN ================= -->
 <section class="section" id="funktionen" aria-labelledby="fx-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">02</span><span data-copy="funktionen.kicker"></span></p>
+      <p class="kicker"><span class="no">03</span><span data-copy="funktionen.kicker"></span></p>
       <h2 id="fx-title" data-copy="funktionen.titel"></h2>
       <p class="sec-intro" data-copy="funktionen.intro"></p>
       <div class="dim" aria-hidden="true"><i></i><span>Alle Funktionen · Maßstab 1:1</span><i></i></div>
@@ -907,7 +956,7 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="ablauf" aria-labelledby="ab-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">03</span><span data-copy="ablauf.kicker"></span></p>
+      <p class="kicker"><span class="no">04</span><span data-copy="ablauf.kicker"></span></p>
       <h2 id="ab-title" data-copy="ablauf.titel"></h2>
       <p class="sec-intro" data-copy="ablauf.intro"></p>
     </header>
@@ -922,7 +971,7 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="sicherheit" aria-labelledby="si-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">04</span><span data-copy="sicherheit.kicker"></span></p>
+      <p class="kicker"><span class="no">05</span><span data-copy="sicherheit.kicker"></span></p>
       <h2 id="si-title" data-copy="sicherheit.titel"></h2>
       <p class="sec-intro" data-copy="sicherheit.intro"></p>
     </header>
@@ -935,7 +984,7 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="preise" aria-labelledby="pr-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">05</span><span data-copy="preise.kicker"></span></p>
+      <p class="kicker"><span class="no">06</span><span data-copy="preise.kicker"></span></p>
       <h2 id="pr-title" data-copy="preise.titel"></h2>
       <p class="sec-intro" data-copy="preise.intro"></p>
     </header>
@@ -951,7 +1000,7 @@ ul, ol { margin: 0; padding: 0; }
     <div class="frame dl rv">
       <div class="fi">
         <div>
-          <p class="kicker"><span class="no">06</span><span data-copy="download.kicker"></span></p>
+          <p class="kicker"><span class="no">07</span><span data-copy="download.kicker"></span></p>
           <h2 id="dl-title" style="margin-top:14px" data-copy="download.titel"></h2>
           <p data-copy="download.text"></p>
         </div>
@@ -965,7 +1014,7 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="news" aria-labelledby="nw-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">07</span><span data-copy="news.kicker"></span></p>
+      <p class="kicker"><span class="no">08</span><span data-copy="news.kicker"></span></p>
       <h2 id="nw-title" data-copy="news.titel"></h2>
       <p class="sec-intro" data-copy="news.intro"></p>
     </header>
@@ -981,7 +1030,7 @@ ul, ol { margin: 0; padding: 0; }
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 15 5h2l10 22" fill="none" stroke="#00E5FF" stroke-width="2.2"/><path d="M10 19h12" stroke="#FF00FF" stroke-width="2.2"/></svg><span><b>ARI</b>TRAINEE</span></a>
+      <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang"><img src="img/ari-logo.png" width="44" height="44" alt="" loading="lazy"><span><b>ARI</b>TRAINEE</span></a>
       <p class="foot-c">© NovaMind Studios</p>
     </div>
     <div>
@@ -1002,7 +1051,7 @@ document.documentElement.classList.add('js');
    ===================================================================== */
 const COPY = {
   nav: [
-    ['#vorschau', 'Live-Vorschau'], ['#funktionen', 'Funktionen'], ['#ablauf', 'So gehst du vor'],
+    ['#vorschau', 'Live-Vorschau'], ['#screens', 'Screenshots'], ['#funktionen', 'Funktionen'], ['#ablauf', 'So gehst du vor'],
     ['#sicherheit', 'Sicherheit'], ['#preise', 'Preise'], ['#news', 'News']
   ],
   hero: {
@@ -1032,7 +1081,7 @@ const COPY = {
     hinweisLive: 'Demo · Web-Vorschau mit Live-Kursen · kein Handel',
     hinweisSim: 'Demo · Web-Vorschau mit Simulation · kein Handel'
   },
-  // Erklärungen (Callouts) zur Nachbildung – side: links (left) oder oben (top)
+  // Erklärungen (Callouts) zur Nachbildung – side: links (left) oder rechts (right)
   callouts: [
     { sel: '#rp-title', side: 'left', t: 'Kopfzeile & Lauflicht', d: 'ARITRAINEE · Trading Training System im Rahmen mit umlaufendem Lauflicht und abgeschrägten Ecken.' },
     { sel: '#rp-addons', side: 'left', t: 'Add-on-Leiste', d: '8 Slots. Bollinger ist gratis aktiv, gesperrte Slots zeigen Schloss und Preis.' },
@@ -1045,11 +1094,24 @@ const COPY = {
     { sel: '#tp-exp', side: 'left', t: 'Data Exporter', d: 'Pattern, EA-Signal mit Gründen und Regime – direkt aus dem MT5-Exporter.' },
     { sel: '#tp-log', side: 'left', t: 'Trade-Log', d: 'Jede Aktion mit Uhrzeit und Grund – auch jeder Klick, der nicht stattfand.' },
     { sel: '#tp-btns', side: 'left', t: 'Test · Zeigen · Arm', d: 'TEST klickt einmal, ZEIGEN fährt die Ziele ohne Klick ab, ARM schaltet Auto-Trading.' },
-    { sel: '#origin', side: 'top', t: 'Nullpunkt', d: 'MT5 oben links. BUY, SELL und X werden relativ dazu gespeichert – inklusive DPI.' },
-    { sel: '#mt5-status', side: 'top', t: 'MT5-Container', d: 'Hier sitzt dein echtes MT5, angedockt und festgehalten. Ohne MT5: eingebauter Chart.' },
-    { sel: '#rp-cal', side: 'top', t: 'Status · CAL · DOCK', d: 'READY, CALIBRATED oder MT5 DOCKED. CAL kalibriert, DOCK holt MT5 ins Fenster.' },
-    { sel: '#mt5-view', side: 'top', t: 'Chart-Overlays', d: 'Aktive Add-ons zeichnen in den Chart – hier die Bollinger-Bänder.', anchor: 'tr' }
+    { sel: '#origin', side: 'right', t: 'Nullpunkt', d: 'MT5 oben links. BUY, SELL und X werden relativ dazu gespeichert – inklusive DPI.' },
+    { sel: '#mt5-status', side: 'right', t: 'MT5-Container', d: 'Hier sitzt dein echtes MT5, angedockt und festgehalten. Ohne MT5: eingebauter Chart.' },
+    { sel: '#rp-cal', side: 'right', t: 'Status · CAL · DOCK', d: 'READY, CALIBRATED oder MT5 DOCKED. CAL kalibriert, DOCK holt MT5 ins Fenster.' },
+    { sel: '#mt5-view', side: 'right', t: 'Chart-Overlays', d: 'Aktive Add-ons zeichnen in den Chart – hier die Bollinger-Bänder.', anchor: 'tr' }
   ],
+  screens: {
+    kicker: 'Echte Screenshots',
+    titel: 'So sieht das Programm aus',
+    intro: 'Echte Screenshots der Windows-App im Vorführ-Modus: simulierte Kurse, Paper-Trading, keine Klicks an MT5. Zum Vergrößern anklicken.',
+    zu: 'Schließen',
+    bilder: [
+      { src: 'img/trainee-start.jpg', w: 1600, h: 855, cls: 'feat', t: 'Start', cap: 'Bollinger ist aktiv, die übrigen sieben Add-ons sind gesperrt und zeigen ihren Preis.', alt: 'AriTrainee-Hauptfenster: Add-on-Leiste mit gesperrten Slots, Trading Panel mit Trade Probability und Indikatoren, rechts der Kerzenchart mit Bollinger-Bändern.' },
+      { src: 'img/dialog-kaufen.jpg', w: 720, h: 767, cls: '', t: 'Kaufen-Dialog', cap: 'Gesperrtes Add-on (VWAP): Preis, Beschreibung und Eingabefeld für den Lizenz-Key.', alt: 'Dialog für das VWAP-Add-on mit Beschreibung, Preis 7 USD einmalig, Knopf Jetzt kaufen und Feld für den Lizenz-Key.' },
+      { src: 'img/trainee-addons.jpg', w: 1600, h: 855, cls: 'box', t: 'Add-ons aktiv', cap: 'VWAP, Fibonacci und Volume Profile freigeschaltet – ihre Linien und Level im Chart.', alt: 'Hauptfenster mit vier aktiven Add-ons; im Chart VWAP-Linie, Fibonacci-Level und Volume-Profile-Balken.' },
+      { src: 'img/trainee-paper.jpg', w: 1600, h: 855, cls: 'box', t: 'Paper-Trading', cap: 'Vorführ-Modus mit Paper-Trading: gleiche EA-Logik, simulierte Kurse, keine Klicks.', alt: 'Hauptfenster im Vorführ-Modus mit aktiven Add-ons und Indikator-Karten.' },
+      { src: 'img/dialog-info.jpg', w: 720, h: 576, cls: 'box', t: 'Info-Dialog', cap: 'Aktives Add-on (Fibonacci Auto) mit Live-Signal, Swing und nächstem Level.', alt: 'Info-Dialog zum aktiven Add-on Fibonacci Auto mit Signal, Stärke, Swing und nächstem Fibonacci-Level.' }
+    ]
+  },
   funktionen: {
     kicker: 'Funktionen',
     titel: 'Jede Funktion, genau erklärt',
@@ -1064,7 +1126,7 @@ const COPY = {
       { titel: 'Signale & Score', karten: [
         { icon: 'gauge', breit: true, titel: 'Trade Probability', text: 'Der Gesamtscore ist **EA-Master-Signal + Add-on-Bonus**, angezeigt wie „EA 70 · ADD-ONS +10“ – mit Richtung **LONG** oder **SHORT** und Prozentwert. Die Statuszeile wandert von „Warte auf Signale…“ über „Signal nähert sich…“ und „Aufbau läuft…“ bis „TRADE!“.', specs: ['Score = EA + Add-on-Bonus'] },
         { icon: 'mode', titel: 'Zwei Modi', text: '**TREND-HUNTING** wartet auf einen Einstieg. Sobald eine Position offen ist, wechselt das Panel auf **EXIT-HUNTING** und führt sie bis zum Ausstieg.', specs: ['Modus 1 · Einstieg', 'Modus 2 · Ausstieg'] },
-        { icon: 'cards', titel: 'Vier Indikator-Karten', text: '**RSI (14)**, **RVI (10)**, **Williams %R** und **MFI (14)** – jeweils mit Wert, BUY/SELL-Hinweis, Score-Balken und Beitrag. So siehst du, welcher Oszillator gerade zieht.', specs: ['Wert · Hinweis · Score · Beitrag'] },
+        { icon: 'cards', titel: 'Vier Indikator-Karten', text: '**RSI (7)**, **RVI (10)**, **Williams %R** und **MFI (14)** – jeweils mit Wert, BUY/SELL-Hinweis, Score-Balken und Beitrag. So siehst du, welcher Oszillator gerade zieht.', specs: ['Wert · Hinweis · Score · Beitrag'] },
         { icon: 'exporter', titel: 'Data Exporter', text: '**Pattern:** Hammer, Pin Bar, Engulfing, Morning/Evening Star, Doji – plus RSI-Divergenz. **EA-Signal:** Richtung, Stärke und die Gründe dahinter. **Regime:** Volatilität, Trend und ADX.', specs: ['Pattern', 'EA-Signal', 'Regime'] },
         { icon: 'exhaust', titel: 'Exhaustion-Meter', text: 'Im Exit-Modus prüft das Trainee, ob die Bewegung ermüdet: **Docht, RSI-Divergenz, Volume-Spike, BB-Touch** und **RSI-Extrem** fließen gewichtet in einen Prozentwert.', specs: ['Nur im EXIT-HUNTING'] },
         { icon: 'price', titel: 'Preisleiste & Positionskarte', text: '**Symbol, BID und ASK** laufen live mit. Die Positionskarte zeigt **Entry, Size und PnL** der offenen Position.', specs: ['BID · ASK', 'Entry · Size · PnL'] },
@@ -1369,16 +1431,44 @@ function renderContent() {
   COPY.sicherheit.extras.forEach(([t, d]) => extra.append(el('li', null, el('b', { text: t }), d)));
   // Preise
   renderPricing();
+  // Echte Screenshots
+  renderGallery();
   // Voraussetzungen
   const req = $('#req');
   COPY.download.req.forEach(([k, v]) => req.append(el('li', null, el('b', { text: k }), el('span', { text: v }))));
+}
+
+/* Galerie mit echten Screenshots; Klick öffnet die Lightbox (<dialog>, Esc/Klick daneben schließt) */
+function renderGallery() {
+  const gal = $('#gal'), lb = $('#lb'), img = $('#lb-img'), cap = $('#lb-cap');
+  if (!gal) return;
+  gal.textContent = '';
+  COPY.screens.bilder.forEach((b, i) => {
+    const btn = el('button', { type: 'button', class: 'shot', 'data-i': i, 'aria-label': b.t + ' – vergrößern' },
+      el('img', { src: b.src, width: b.w, height: b.h, alt: b.alt, loading: 'lazy', decoding: 'async' }));
+    gal.append(el('li', { class: b.cls || null }, el('figure', null, btn, el('figcaption', null, el('b', { text: b.t }), b.cap))));
+  });
+  if (!lb || typeof lb.showModal !== 'function') return;   // ohne <dialog>-Unterstützung: Bilder bleiben einfach so sichtbar
+  let opener = null;
+  gal.addEventListener('click', e => {
+    const btn = e.target.closest('.shot'); if (!btn) return;
+    const b = COPY.screens.bilder[+btn.dataset.i];
+    opener = btn;
+    img.src = b.src; img.width = b.w; img.height = b.h; img.alt = b.alt;
+    cap.textContent = b.t + ' – ' + b.cap;
+    lb.showModal();
+  });
+  $('#lb-x').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === img) lb.close(); });
+  lb.addEventListener('close', () => { if (opener) opener.focus(); });
 }
 
 function renderPricing() {
   const P = PRICING, C = COPY.preise, cur = P.waehrung;
   const grid = $('#price-grid');
   const btn = (txt, primary) => el('a', { class: 'btn ' + (primary ? 'btn-primary' : 'btn-ghost'), href: P.link }, el('span', { text: txt }));
-  const price = (val, extra) => el('div', { class: 'pc-p' }, el('strong', { text: String(val) }), el('span', { text: cur + ' · ' + extra }));
+  // Preise in Monospace und eindeutig als „7 USD“ (kein Verwechseln von 7 und 1)
+  const price = (val, extra) => el('div', { class: 'pc-p' }, el('strong', { text: val + ' ' + cur }), el('span', { text: extra }));
   // Basis
   grid.append(el('li', { class: 'frame pc' }, el('div', { class: 'fi' },
     el('p', { class: 'pc-k', text: 'Paket 01' }), el('h3', { class: 'pc-n', text: P.basis.name }),
@@ -1388,13 +1478,13 @@ function renderPricing() {
   // Einzel-Add-ons
   grid.append(el('li', { class: 'frame pc' }, el('div', { class: 'fi' },
     el('p', { class: 'pc-k', text: 'Paket 02' }), el('h3', { class: 'pc-n', text: P.addon.name }),
-    el('div', { class: 'pc-p' }, el('strong', { text: String(P.addon.preis) }), el('span', { text: cur + ' · ' + C.je + ' Add-on' })),
+    price(P.addon.preis, C.je + ' Add-on'),
     el('p', { class: 'pc-d', text: C.addonText }),
     el('ul', { class: 'pc-l' }, P.addons.map(([n, d]) => el('li', null, n + ' ', el('small', { text: '– ' + d })))),
     btn(C.btnAddon, false))));
   // Bundle (mit Lauflicht)
   const einzeln = P.addon.preis * P.bundle.anzahl;
-  const pp = el('div', { class: 'pc-p' }, el('strong', { text: String(P.bundle.preis) }), el('span', { text: cur + ' · ' + C.einmalig }));
+  const pp = price(P.bundle.preis, C.einmalig);
   if (einzeln > P.bundle.preis) pp.append(el('s', { text: C.statt + ' ' + einzeln + ' ' + cur + ' einzeln' }));
   grid.append(el('li', { class: 'frame run pc hl' }, el('div', { class: 'fi' },
     el('span', { class: 'ribbon', text: C.beliebt }),
@@ -1824,7 +1914,7 @@ function indColor(score, dir) {
 function scoreAll(d) {
   const mk = (icon, name, value, display, w, [s, dir]) => ({ icon, name, value, display, weight: w, score: s, direction: dir, contribution: s * w * 100, scorePct: Math.round(s * 100), color: indColor(s, dir) });
   const res = [
-    mk('R', 'RSI (14)', d.rsi, d.rsi.toFixed(1), W.RSI, scoreRsi(d.rsi)),
+    mk('R', 'RSI (7)', d.rsi, d.rsi.toFixed(1), W.RSI, scoreRsi(d.rsi)),
     mk('V', 'RVI (10)', d.rvi, d.rvi.toFixed(2), W.RVI, scoreRvi(d.rvi)),
     mk('W', 'Williams %R', d.wpr, d.wpr.toFixed(1), W.WPR, scoreWpr(d.wpr)),
     mk('M', 'MFI (14)', d.mfi, d.mfi.toFixed(1), W.MFI, scoreMfi(d.mfi))
@@ -1861,7 +1951,7 @@ function analyze(cs) {
   const n = cs.length; if (n < 40) return null;
   const o = cs.map(x => x.o), h = cs.map(x => x.h), l = cs.map(x => x.l), c = cs.map(x => x.c), v = cs.map(x => x.v);
   const i = n - 1;
-  const rsi = TA.rsi(c, 14), rvi = TA.rvi(o, h, l, c, 10), wpr = TA.wpr(h, l, c, 14), mfi = TA.mfi(h, l, c, v, 14);
+  const rsi = TA.rsi(c, 7), rvi = TA.rvi(o, h, l, c, 10), wpr = TA.wpr(h, l, c, 14), mfi = TA.mfi(h, l, c, v, 14);
   const st = TA.stoch(h, l, c, 5, 3, 3), bb = TA.bb(c, 20, 2), atr = TA.atr(h, l, c, 14), dmi = TA.adx(h, l, c, 14);
   const prev = v.slice(Math.max(0, i - 20), i), avgV = prev.length ? prev.reduce((a, b) => a + b, 0) / prev.length : 0;
   const cd = {
@@ -2141,7 +2231,7 @@ function initReplica() {
   R.slotBB = $('#slot-bb');
   // Indikator-Karten
   ['R', 'V', 'W', 'M'].forEach((ic, i) => {
-    const names = ['RSI (14)', 'RVI (10)', 'Williams %R', 'MFI (14)'];
+    const names = ['RSI (7)', 'RVI (10)', 'Williams %R', 'MFI (14)'];
     R.tpCards.append(el('div', { class: 'tp-card gc', 'data-i': i },
       el('div', { class: 'gc-r1' }, el('span', { class: 'gc-i', text: ic }), el('span', { class: 'gc-n', text: names[i] }), el('span', { class: 'gc-d' }), el('span', { class: 'gc-v', text: '---' })),
       el('div', { class: 'gc-r2' }, el('span', { class: 'gc-bar' }, el('i')), el('span', { class: 'gc-c', text: '+0%' }))));
@@ -2155,9 +2245,12 @@ function initReplica() {
     else { R.adPopT.textContent = 'Add-on-Shop'; R.adPopD.textContent = 'Alle ' + PRICING.bundle.anzahl + ' Add-ons im Bundle'; R.adPopP.textContent = PRICING.bundle.preis + ' ' + PRICING.waehrung + ' einmalig'; }
     pop.hidden = false;
     const stack = R.rp.classList.contains('is-stack');
-    const bar = R.rpAddons.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    if (stack) { pop.style.left = clamp(br.left - bar.left, 4, Math.max(4, bar.width - 206)) + 'px'; pop.style.top = (br.bottom - bar.top + 6) + 'px'; }
-    else { pop.style.left = (bar.width + 8) + 'px'; pop.style.top = clamp(br.top - bar.top - 6, 0, Math.max(0, bar.height - pop.offsetHeight)) + 'px'; }
+    // Layout-Koordinaten (offset*) statt Bildschirm-Pixel: stimmt auch bei skalierter Bühne
+    let x = 0, y = 0;
+    for (let n = btn; n && n !== R.rpAddons; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    const bw = R.rpAddons.offsetWidth, bh = R.rpAddons.offsetHeight;
+    if (stack) { pop.style.left = clamp(x, 4, Math.max(4, bw - 206)) + 'px'; pop.style.top = (y + btn.offsetHeight + 6) + 'px'; }
+    else { pop.style.left = (bw + 8) + 'px'; pop.style.top = clamp(y - 6, 0, Math.max(0, bh - pop.offsetHeight)) + 'px'; }
     pop._owner = btn;
   };
   const closePop = () => { R.adPop.hidden = true; R.adPop._owner = null; };
@@ -2413,8 +2506,9 @@ function check(tok) { if (tok && tok.cancelled) throw new Error('abgebrochen'); 
 function enqueue(fn) { const p = RP.queue.then(() => fn()).catch(() => {}); RP.queue = p; return p; }
 function placeCursor() { R.rpCursor.style.transform = 'translate(' + (RP.cursor.x - 3).toFixed(1) + 'px,' + (RP.cursor.y - 2).toFixed(1) + 'px)'; }
 function ptOf(node) {
-  const v = R.mt5View.getBoundingClientRect(), r = node.getBoundingClientRect();
-  return { x: r.left - v.left + r.width / 2, y: r.top - v.top + r.height / 2 };
+  // Bildschirm-Pixel -> lokale Pixel der (evtl. skalierten) Bühne
+  const v = R.mt5View.getBoundingClientRect(), r = node.getBoundingClientRect(), s = RP.scale || 1;
+  return { x: (r.left - v.left + r.width / 2) / s, y: (r.top - v.top + r.height / 2) / s };
 }
 function glide(to) {
   return new Promise(res => {
@@ -2734,14 +2828,14 @@ function fillPulse(entries) {
     track.append(el('span', { class: 'pulse-item', 'aria-hidden': hidden ? 'true' : null }, el('small', { text: e.src }), inner));
   });
   build(false); build(true);
-  requestAnimationFrame(() => { const half = track.scrollWidth / 2; track.style.setProperty('--marquee-s', clamp(half / 45, 20, 240).toFixed(0) + 's'); });
+  requestAnimationFrame(() => { const half = track.scrollWidth / 2; track.style.setProperty('--marquee-s', clamp(half / 45, 20, 300).toFixed(0) + 's'); });
 }
 
 /* =====================================================================
    CALLOUTS – nummerierte Kreise, rechtwinklige Hinweislinien, Maßlinien
    ===================================================================== */
 function initCallouts() {
-  const stage = $('#stage'), svg = $('#co-svg'), list = $('#co-list'), mk = $('#co-markers'), btn = $('#btn-co');
+  const stage = $('#stage'), fitBox = $('#stage-fit'), home = $('#co-home'), svg = $('#co-svg'), list = $('#co-list'), mk = $('#co-markers'), btn = $('#btn-co');
   const C = COPY.callouts;
   const items = C.map((c, i) => {
     const li = el('li', { class: 'co-item ' + c.side, 'data-i': i }, el('span', { class: 'co-num', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { class: 'co-t', text: c.t }), el('span', { class: 'co-d', text: c.d }));
@@ -2751,7 +2845,8 @@ function initCallouts() {
     return li;
   });
   let on = true, hot = -1, geo = [];
-  const mq = window.matchMedia('(min-width: 1360px)');
+  // Randspalten-Erklärungen nur, wenn genug Platz ist – sonst Liste unter der Vorschau
+  const gutterWanted = () => window.innerWidth >= 1360 && window.innerHeight >= 700;
   btn.addEventListener('click', () => { on = !on; btn.setAttribute('aria-pressed', String(on)); stage.classList.toggle('co-off', !on); layout(); });
   function setHot(i) { hot = i; items.forEach((li, k) => li.classList.toggle('hot', k === i)); drawHot(); }
   function visibleRect(sel) {
@@ -2759,13 +2854,30 @@ function initCallouts() {
     const r = n.getBoundingClientRect(); if (r.width < 1 && r.height < 1 && sel !== '#origin') return null;
     return r;
   }
+  /* Ganze Bühne (Fenster + Erklärungen) passend skalieren: feste Entwurfsgröße, dann
+     scale = min(1, Breite / Entwurfsbreite, (Fensterhöhe – Topbar – Werkzeugzeile – Rand) / Entwurfshöhe) */
+  function fitStage(gutterOn) {
+    const fit = window.innerWidth >= 1000;
+    fitBox.classList.toggle('fit', fit);
+    if (!fit) { RP.scale = 1; fitBox.style.height = ''; stage.style.removeProperty('--s'); return; }
+    const dw = gutterOn ? 1680 : 1180;
+    stage.style.setProperty('--dw', dw + 'px');
+    const tb = $('.topbar'), tools = $('.demo-tools'), note = $('#demo-note');
+    const availW = fitBox.clientWidth - 24;
+    const availH = window.innerHeight - (tb ? tb.offsetHeight : 60) - (tools ? tools.offsetHeight + 22 : 0) - (note ? note.offsetHeight + 8 : 0) - 22;
+    const h = stage.offsetHeight;
+    const s = clamp(Math.min(1, availW / dw, availH / h), .3, 1);
+    RP.scale = s;
+    stage.style.setProperty('--s', s.toFixed(4));
+    fitBox.style.height = Math.ceil(h * s) + 'px';
+  }
   const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
   function add(tag, attrs) { const n = svgNode(tag, attrs); svg.append(n); return n; }
   function arrow(x, y, dir) { // Spitze bei (x,y)
     const d = dir === 'r' ? 'M' + P(x, y) + 'L' + P(x - 7, y - 3.5) + 'L' + P(x - 7, y + 3.5) + 'Z' : dir === 'd' ? 'M' + P(x, y) + 'L' + P(x - 3.5, y - 7) + 'L' + P(x + 3.5, y - 7) + 'Z' : dir === 'l' ? 'M' + P(x, y) + 'L' + P(x + 7, y - 3.5) + 'L' + P(x + 7, y + 3.5) + 'Z' : 'M' + P(x, y) + 'L' + P(x - 3.5, y + 7) + 'L' + P(x + 3.5, y + 7) + 'Z';
     add('path', { class: 'tip', d });
   }
-  function drawDims(S, rel, rpR) {
+  function drawDims(rel, rpR) {
     const cols = [[R.rpAddons.hidden ? R.stripAddons : R.rpAddons, R.rpAddons.hidden ? 'ADD-ONS' : 'ADD-ON-LEISTE'], [R.rpPanel.hidden ? R.stripPanel : R.rpPanel, R.rpPanel.hidden ? 'PANEL' : 'TRADING PANEL'], [R.rpMt5, 'MT5 CONTAINER']];
     const y = rpR.y + rpR.h + 18;
     cols.forEach(([node, label]) => {
@@ -2786,19 +2898,26 @@ function initCallouts() {
     if (g.box) add('rect', { class: 'box', x: g.box.x - 3, y: g.box.y - 3, width: g.box.w + 6, height: g.box.h + 6, rx: 4 });
   }
   function layout() {
-    const gutter = mq.matches;
+    const gutter = gutterWanted();
     stage.classList.toggle('co-gutter', gutter); stage.classList.toggle('co-legend', !gutter);
+    // Liste: im Randspalten-Modus in der Bühne (mitskaliert), sonst lesbar unter der Vorschau
+    if (gutter && on) { if (list.parentNode !== stage) stage.append(list); }
+    else if (list.parentNode !== home) home.append(list);
+    list.hidden = !on;
     svg.textContent = ''; mk.textContent = ''; geo = [];
     items.forEach((li, i) => { li.style.left = ''; li.style.top = ''; li.hidden = false; li.querySelector('.co-num').textContent = String(i + 1); });
+    fitStage(gutter && on);
     if (!on) return;
+    const s = RP.scale || 1;
     const S = stage.getBoundingClientRect();
-    const rel = r => ({ x: r.left - S.left, y: r.top - S.top, w: r.width, h: r.height });
+    // Bildschirm-Pixel -> lokale (unskalierte) Bühnen-Pixel
+    const rel = r => ({ x: (r.left - S.left) / s, y: (r.top - S.top) / s, w: r.width / s, h: r.height / s });
     const rpR = rel(R.rp.getBoundingClientRect());
-    if (!R.rp.classList.contains('is-stack')) drawDims(S, rel, rpR);
+    if (!R.rp.classList.contains('is-stack')) drawDims(rel, rpR);
     const targets = C.map(c => { const r = visibleRect(c.sel); return r ? rel(r) : null; });
     if (!gutter) {
       targets.forEach((t, i) => {
-        if (!t) { items[i].hidden = false; return; }
+        if (!t) return;
         // Marker auf die linke obere Ecke des Ziels setzen (verdeckt möglichst wenig Inhalt)
         let x = t.x - 2, y = t.y - 2;
         if (C[i].sel === '#origin') { x = t.x - 8; y = t.y - 8; }
@@ -2810,63 +2929,80 @@ function initCallouts() {
       drawHot();
       return;
     }
-    // --- Randspalte links ---
-    const gutterRight = rpR.x - 26, labelW = 206, labelX = gutterRight - labelW;
-    const left = [], top = [];
+    const gutterRight = rpR.x - 26, labelW = 206, labelX = gutterRight - labelW, rightX = rpR.x + rpR.w + 26;
+    const left = [], right = [];
     targets.forEach((t, i) => {
       if (!t) { items[i].hidden = true; return; }
       const c = C[i];
       if (c.side === 'left') {
-        let ty = t.h < 130 ? t.y + t.h / 2 : t.y + 46, tx = t.x;
+        let ty = t.h < 130 ? t.y + t.h / 2 : t.y + 46;
         if (c.sel === '#rp-addons') ty = t.y + 84;
-        if (c.sel === '.rp-collapse[data-col="addons"]') { tx = t.x; ty = t.y + t.h / 2; }
-        left.push({ i, tx, ty, box: t });
+        left.push({ i, tx: t.x, ty, box: t });
       } else {
-        let tx = t.x + t.w / 2, ty = t.y;
-        if (c.sel === '#origin') { tx = t.x + 1; ty = t.y + 1; }
-        if (c.anchor === 'tr') { tx = t.x + t.w - 22; ty = t.y + 12; }
-        top.push({ i, tx, ty, box: c.anchor === 'tr' ? { x: t.x + t.w - 60, y: t.y + 4, w: 54, h: 20 } : c.sel === '#origin' ? { x: t.x, y: t.y, w: 24, h: 24 } : t });
+        let tx = t.x + t.w + 1, ty = t.y + t.h / 2, route = 'side', box = t;
+        if (c.sel === '#origin') { tx = t.x + 1; ty = t.y + 1; route = 'top'; box = { x: t.x, y: t.y, w: 24, h: 24 }; }
+        else if (c.sel === '#rp-cal') { tx = t.x + t.w / 2; ty = t.y; route = 'top'; }
+        else if (c.anchor === 'tr') { tx = t.x + t.w - 3; ty = t.y + 16; box = { x: t.x + t.w - 60, y: t.y + 4, w: 54, h: 22 }; }
+        right.push({ i, tx, ty, route, box });
       }
     });
     left.sort((a, b) => a.ty - b.ty);
-    top.sort((a, b) => a.tx - b.tx);
-    // Nummern in Leserichtung: links von oben nach unten, dann oben von links nach rechts
-    left.concat(top).forEach((o, k) => { items[o.i].querySelector('.co-num').textContent = String(k + 1); });
-    let prev = rpR.y - 6;
-    left.forEach(o => { const li = items[o.i]; li.style.left = labelX + 'px'; o.h = li.offsetHeight; o.y = Math.max(o.ty - 12, prev); prev = o.y + o.h + 8; });
-    const maxBottom = rpR.y + rpR.h + 40;
-    for (let k = left.length - 1; k >= 0; k--) { const o = left[k], lim = k === left.length - 1 ? maxBottom : left[k + 1].y - 8; if (o.y + o.h > lim) o.y = lim - o.h; }
+    right.sort((a, b) => a.ty - b.ty);
+    // Nummern in Leserichtung: links von oben nach unten, dann rechts von oben nach unten
+    left.concat(right).forEach((o, k) => { items[o.i].querySelector('.co-num').textContent = String(k + 1); });
+    const place = (arr, x) => {
+      let prev = rpR.y - 6;
+      arr.forEach(o => { const li = items[o.i]; li.style.left = x + 'px'; o.h = li.offsetHeight; o.y = Math.max(o.ty - 12, prev); prev = o.y + o.h + 8; });
+      const maxBottom = rpR.y + rpR.h + 40;
+      for (let k = arr.length - 1; k >= 0; k--) { const o = arr[k], lim = k === arr.length - 1 ? maxBottom : arr[k + 1].y - 8; if (o.y + o.h > lim) o.y = lim - o.h; }
+      arr.forEach(o => { items[o.i].style.top = o.y.toFixed(1) + 'px'; });
+    };
+    // --- Randspalte links ---
+    place(left, labelX);
     left.forEach((o, k) => {
-      const li = items[o.i]; li.style.top = o.y.toFixed(1) + 'px';
       const sy = o.y + 12, ex = gutterRight + 7 + (k % 3) * 5;
       const path = add('path', { class: 'ld', d: 'M' + P(gutterRight + 2, sy) + 'H' + ex + 'V' + o.ty.toFixed(1) + 'H' + (o.tx - 1).toFixed(1) });
       add('circle', { class: 'ring', cx: gutterRight + 2, cy: sy, r: 2 });
       arrow(o.tx, o.ty, 'r');
       geo[o.i] = { path, box: o.box };
     });
-    // --- Band oben ---
-    top.sort((a, b) => a.tx - b.tx);
-    const tw = 192, gap = 12, minX = rpR.x, maxX = rpR.x + rpR.w;
-    let px = minX - gap;
-    top.forEach(o => { o.x = Math.max(o.tx - 24, px + gap); px = o.x + tw; });
-    for (let k = top.length - 1; k >= 0; k--) { const o = top[k], lim = k === top.length - 1 ? maxX : top[k + 1].x - gap; if (o.x + tw > lim) o.x = lim - tw; }
-    top.forEach((o, k) => {
-      const li = items[o.i]; li.style.left = o.x.toFixed(1) + 'px'; li.style.top = '4px';
-      const h = li.offsetHeight, sx = o.x + 12, sy = 4 + 24, midY = rpR.y - 12 - (k % 2) * 6;
-      const path = add('path', { class: 'ld', d: 'M' + P(sx, sy) + 'V' + midY.toFixed(1) + 'H' + o.tx.toFixed(1) + 'V' + (o.ty - 1).toFixed(1) });
-      arrow(o.tx, o.ty, 'd');
+    // --- Randspalte rechts (Ziele oben im Fenster: über den Rand oder direkt von der Seite) ---
+    place(right, rightX);
+    right.forEach((o, k) => {
+      const sx = rightX - 2, sy = o.y + 12, ex = rpR.x + rpR.w + 8 + (k % 3) * 5;
+      let d;
+      if (o.route === 'top') {
+        const yTop = rpR.y - 10 - (k % 2) * 8;
+        d = 'M' + P(sx, sy) + 'H' + ex + 'V' + yTop.toFixed(1) + 'H' + o.tx.toFixed(1) + 'V' + (o.ty - 1).toFixed(1);
+        arrow(o.tx, o.ty, 'd');
+      } else {
+        d = 'M' + P(sx, sy) + 'H' + ex + 'V' + o.ty.toFixed(1) + 'H' + (o.tx + 1).toFixed(1);
+        arrow(o.tx, o.ty, 'l');
+      }
+      const path = add('path', { class: 'ld', d });
+      add('circle', { class: 'ring', cx: sx, cy: sy, r: 2 });
       geo[o.i] = { path, box: o.box };
-      if (h > 92) li.style.top = Math.max(0, 4 - (h - 92)) + 'px';
     });
     drawHot();
   }
   let raf = 0;
   window.relayoutCallouts = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; safeRun('callouts', layout); }); };
   new ResizeObserver(window.relayoutCallouts).observe(stage);
-  if (mq.addEventListener) mq.addEventListener('change', window.relayoutCallouts);
   window.addEventListener('resize', window.relayoutCallouts, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.relayoutCallouts);
-  window.relayoutCallouts();
+  safeRun('callouts', layout);
+  // „Live-Vorschau“: so scrollen, dass Werkzeugzeile + ganzes Fenster auf einmal sichtbar sind
+  const toPreview = smooth => {
+    const tools = $('.demo-tools'), tb = $('.topbar'); if (!tools) return;
+    const y = tools.getBoundingClientRect().top + window.scrollY - (tb ? tb.offsetHeight : 60) - 10;
+    window.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href="#vorschau"]'); if (!a) return;
+    e.preventDefault(); toPreview(true);
+    try { history.replaceState(null, '', '#vorschau'); } catch (err) { /* egal */ }
+  });
+  if (location.hash === '#vorschau') setTimeout(() => toPreview(false), 60);
 }
 
 /* =====================================================================
