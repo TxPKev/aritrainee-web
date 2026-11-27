@@ -158,10 +158,15 @@ ul, ol { margin: 0; padding: 0; }
 .tk-c.up { color: var(--c-green); } .tk-c.dn { color: var(--c-red); }
 .tk.flash .tk-p { animation: tkflash .7s var(--ease); }
 @keyframes tkflash { from { color: var(--c-cyan); text-shadow: 0 0 10px rgba(0,229,255,.8); } }
+/* Sprachumschalter DE | EN */
+.lang { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--c-line); border-radius: 999px; flex: none; background: rgba(8, 8, 16, .7); }
+.lang-btn { border: 0; background: transparent; color: var(--c-dim); font: 700 11px/1 var(--f-mono); letter-spacing: .08em; padding: 7px 9px; border-radius: 999px; cursor: pointer; }
+.lang-btn:hover { color: var(--c-text); }
+.lang-btn[aria-pressed="true"] { background: rgba(0, 229, 255, .16); color: var(--c-cyan); }
 .menu-btn { display: none; margin-left: 4px; width: 40px; height: 40px; border: 1px solid var(--c-line); border-radius: 8px; background: rgba(8, 8, 16, .8); cursor: pointer; align-items: center; justify-content: center; }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 18px; height: 2px; background: var(--c-cyan); position: relative; content: ""; }
 .menu-btn span::before { position: absolute; top: -6px; } .menu-btn span::after { position: absolute; top: 6px; }
-@media (max-width: 1240px) {
+@media (max-width: 1480px) {
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px var(--gutter) 14px; background: rgba(3, 3, 5, .97); border-bottom: 1px solid var(--c-line); }
   .nav.open { display: flex; }
   .nav a { padding: 12px 8px; font-size: var(--fs-m); }
@@ -170,7 +175,8 @@ ul, ol { margin: 0; padding: 0; }
 }
 @media (max-width: 760px) {
   .tb-in { flex-wrap: wrap; gap: 6px 10px; padding-block: 8px; min-height: 0; }
-  .menu-btn { margin-left: auto; order: 2; }
+  .lang { order: 2; margin-left: auto; }
+  .menu-btn { margin-left: 0; order: 3; }
   .ticker { order: 4; width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: var(--fs-xxs); }
   .tk { column-gap: 4px; }
 }
@@ -748,25 +754,29 @@ ul, ol { margin: 0; padding: 0; }
 </head>
 
 <body>
-<a class="skip" href="#main">Zum Inhalt springen</a>
+<a class="skip" href="#main" data-i18n="ui.skip">Zum Inhalt springen</a>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <div class="nebula" aria-hidden="true"></div>
 
 <!-- ================= TOPBAR ================= -->
 <header class="topbar">
   <div class="tb-in">
-    <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang">
+    <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang" data-i18n-aria="ui.logoHome">
       <img src="img/ari-logo.png" width="36" height="36" alt="">
       <span><b>ARI</b>TRAINEE</span>
     </a>
-    <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
-    <div class="ticker" id="ticker" aria-label="Kurse, 24-Stunden-Veränderung" role="group">
+    <nav class="nav" id="nav" aria-label="Hauptnavigation" data-i18n-aria="ui.navLabel"></nav>
+    <div class="ticker" id="ticker" aria-label="Kurse, 24-Stunden-Veränderung" data-i18n-aria="ui.ticker" role="group">
       <div class="tk" data-sym="BTCUSDT"><span class="tk-s">BTC</span><span class="tk-c">–</span><span class="tk-p">–</span></div>
       <div class="tk" data-sym="ETHUSDT"><span class="tk-s">ETH</span><span class="tk-c">–</span><span class="tk-p">–</span></div>
       <div class="tk" data-sym="SOLUSDT"><span class="tk-s">SOL</span><span class="tk-c">–</span><span class="tk-p">–</span></div>
       <div class="tk" data-sym="XRPUSDT"><span class="tk-s">XRP</span><span class="tk-c">–</span><span class="tk-p">–</span></div>
     </div>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span></button>
+    <div class="lang" role="group" aria-label="Sprache" data-i18n-aria="ui.lang">
+      <button type="button" class="lang-btn" data-lang="de" lang="de" aria-pressed="true" aria-label="Deutsch" title="Deutsch">DE</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English" title="English">EN</button>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen" data-i18n-aria="ui.menuOpen"><span></span></button>
   </div>
 </header>
 
@@ -775,15 +785,15 @@ ul, ol { margin: 0; padding: 0; }
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <p class="kicker" data-copy="hero.kicker"></p>
-      <h1 id="hero-title"><span class="l1" data-copy="hero.zeile1"></span><span class="l2" data-copy="hero.zeile2"></span><span class="l3" data-copy="hero.zeile3"></span></h1>
-      <p class="hero-sub" data-copy="hero.sub"></p>
+      <p class="kicker" data-i18n="hero.kicker"></p>
+      <h1 id="hero-title"><span class="l1" data-i18n="hero.zeile1"></span><span class="l2" data-i18n="hero.zeile2"></span><span class="l3" data-i18n="hero.zeile3"></span></h1>
+      <p class="hero-sub" data-i18n="hero.sub"></p>
       <p class="tagline"><span class="tl-text" id="tagline"></span><span class="caret" aria-hidden="true"></span></p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#preise"><span data-copy="hero.cta1"></span></a>
-        <a class="btn btn-ghost" href="#funktionen"><span data-copy="hero.cta2"></span></a>
+        <a class="btn btn-primary" href="#preise"><span data-i18n="hero.cta1"></span></a>
+        <a class="btn btn-ghost" href="#funktionen"><span data-i18n="hero.cta2"></span></a>
       </div>
-      <ul class="facts" id="facts" aria-label="Eckdaten"></ul>
+      <ul class="facts" id="facts" aria-label="Eckdaten" data-i18n-aria="ui.facts"></ul>
     </div>
     <div class="hero-vis">
       <svg class="orbit" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
@@ -802,7 +812,7 @@ ul, ol { margin: 0; padding: 0; }
             <span class="badge" id="lc-badge">VERBINDE</span>
           </div>
           <div class="lc-chart">
-            <canvas id="hero-chart" role="img" aria-label="Linienchart Bitcoin in US-Dollar, letzte 150 Minuten"></canvas>
+            <canvas id="hero-chart" role="img" aria-label="Linienchart Bitcoin in US-Dollar, letzte 150 Minuten" data-i18n-aria="ui.heroChart"></canvas>
             <span class="lc-dot" id="lc-dot" aria-hidden="true"></span>
           </div>
           <figcaption class="lc-foot"><span id="lc-src">Quelle: –</span><span id="lc-range">Spanne: –</span></figcaption>
@@ -813,8 +823,8 @@ ul, ol { margin: 0; padding: 0; }
   <div class="floor" aria-hidden="true"></div>
 </section>
 
-<div class="pulse" id="pulse" aria-label="Laufband mit Schlagzeilen">
-  <span class="pulse-l" aria-hidden="true">MARKT-PULS</span>
+<div class="pulse" id="pulse" role="region" aria-label="Laufband mit Schlagzeilen" data-i18n-aria="ui.pulseLabel">
+  <span class="pulse-l" aria-hidden="true" data-i18n="ui.pulse">MARKT-PULS</span>
   <div class="pulse-v"><div class="pulse-track" id="pulse-track"></div></div>
 </div>
 
@@ -822,13 +832,13 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="vorschau" aria-labelledby="vorschau-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">01</span><span data-copy="vorschau.kicker"></span></p>
-      <h2 id="vorschau-title" data-copy="vorschau.titel"></h2>
-      <p class="sec-intro" data-copy="vorschau.intro"></p>
+      <p class="kicker"><span class="no">01</span><span data-i18n="vorschau.kicker"></span></p>
+      <h2 id="vorschau-title" data-i18n="vorschau.titel"></h2>
+      <p class="sec-intro" data-i18n="vorschau.intro"></p>
     </header>
-    <div class="demo-tools">
-      <button type="button" class="chip-btn" id="btn-co" aria-pressed="true" aria-controls="stage">Erklärungen ein/aus</button>
-      <button type="button" class="chip-btn" id="btn-tour" aria-pressed="false">Rundgang</button>
+    <div class="demo-tools" role="group" aria-label="Steuerung der Vorschau" data-i18n-aria="ui.toolsLabel">
+      <button type="button" class="chip-btn" id="btn-co" aria-pressed="true" aria-controls="stage" data-i18n="ui.btnCo">Erklärungen ein/aus</button>
+      <button type="button" class="chip-btn" id="btn-tour" aria-pressed="false">Rundgang starten</button>
       <span class="feed-state" id="feed-state" aria-live="polite">Feed: <b>verbinde …</b></span>
     </div>
   </div>
@@ -840,72 +850,72 @@ ul, ol { margin: 0; padding: 0; }
     <div class="co-markers" id="co-markers" aria-hidden="true"></div>
     <div class="rp-wrap">
       <!-- Replik des Trainee-Fensters (läuft mit Live-Kursen) -->
-      <div class="frame run" id="rp" role="region" aria-label="Nachbildung des AriTrainee-Fensters mit Live-Kursen">
+      <div class="frame run" id="rp" role="region" aria-label="Nachbildung des AriTrainee-Fensters mit Live-Kursen" data-i18n-aria="rp.region">
         <div class="fi">
           <div class="rp-head" id="rp-head">
             <span class="rp-title" id="rp-title">ARITRAINEE</span>
             <span class="rp-sub">Trading Training System</span>
             <span class="rp-sp"></span>
             <span class="rp-status" id="rp-status" aria-live="polite">● READY</span>
-            <button type="button" class="rp-btn rp-cal" id="rp-cal" title="XY-Kalibrierung starten">CAL</button>
-            <button type="button" class="rp-btn rp-dock" id="rp-dock" aria-pressed="false" title="MT5 Docking starten/stoppen">DOCK</button>
+            <button type="button" class="rp-btn rp-cal" id="rp-cal" title="XY-Kalibrierung starten" data-i18n-title="rp.calTitle">CAL</button>
+            <button type="button" class="rp-btn rp-dock" id="rp-dock" aria-pressed="false" title="MT5 Docking starten/stoppen" data-i18n-title="rp.dockTitle">DOCK</button>
             <span class="rp-win" aria-hidden="true"><i>─</i><i>□</i><i class="x">✕</i></span>
           </div>
           <div class="rp-body" id="rp-body">
-            <aside class="rp-col rp-addons" id="rp-addons" aria-label="Add-on-Leiste">
-              <button type="button" class="rp-collapse" data-col="addons" aria-label="Add-on-Leiste einklappen" title="Add-on-Leiste einklappen">«</button>
+            <aside class="rp-col rp-addons" id="rp-addons" aria-label="Add-on-Leiste" data-i18n-aria="rp.addonBar">
+              <button type="button" class="rp-collapse" data-col="addons" aria-label="Add-on-Leiste einklappen" title="Add-on-Leiste einklappen" data-i18n-aria="rp.addonsCollapse" data-i18n-title="rp.addonsCollapse">«</button>
               <div class="ad-h">ADD-ONS</div>
-              <div class="ad-sub">INDIKATOR-SLOTS</div>
+              <div class="ad-sub" data-i18n="rp.slots">INDIKATOR-SLOTS</div>
               <div class="ad-slots" id="ad-slots"></div>
-              <div class="ad-foot" id="ad-foot"><div class="ad-count" id="ad-count">AKTIV 1/8</div><div class="ad-cons-t">KONSENS</div><div class="ad-cons" id="ad-cons">---</div></div>
+              <div class="ad-foot" id="ad-foot"><div class="ad-count" id="ad-count"><span data-i18n="rp.active">AKTIV</span> 1/8</div><div class="ad-cons-t" data-i18n="rp.cons">KONSENS</div><div class="ad-cons" id="ad-cons">---</div></div>
               <button type="button" class="ad-shop" id="ad-shop">SHOP / KEY</button>
-              <div class="pop" id="ad-pop" role="dialog" aria-modal="false" aria-labelledby="ad-pop-t" hidden><b id="ad-pop-t">Add-on</b><span id="ad-pop-d"></span><div class="pp" id="ad-pop-p"></div><span>Im Trainee freischalten</span><div class="pk">Key: ARI-XXXX-XXXX-XXXXXXXX</div><a class="pc" href="#preise" id="ad-pop-l">Zu den Preisen →</a></div>
+              <div class="pop" id="ad-pop" role="dialog" aria-modal="false" aria-labelledby="ad-pop-t" hidden><b id="ad-pop-t">Add-on</b><span id="ad-pop-d"></span><div class="pp" id="ad-pop-p"></div><span data-i18n="rp.unlock">Im Trainee freischalten</span><div class="pk">Key: ARI-XXXX-XXXX-XXXXXXXX</div><a class="pc" href="#preise" id="ad-pop-l" data-i18n="rp.toPrices">Zu den Preisen →</a></div>
             </aside>
-            <button type="button" class="rp-strip" id="strip-addons" aria-label="Add-on-Leiste ausklappen" hidden><span class="st-ar">»</span><span class="st-t">ADD-ONS</span><span class="st-v" id="st-ad-v">1/8</span><span class="st-dot" id="st-ad-dot"></span><span class="st-v" id="st-ad-c">-</span></button>
+            <button type="button" class="rp-strip" id="strip-addons" aria-label="Add-on-Leiste ausklappen" data-i18n-aria="rp.addonsExpand" hidden><span class="st-ar">»</span><span class="st-t">ADD-ONS</span><span class="st-v" id="st-ad-v">1/8</span><span class="st-dot" id="st-ad-dot"></span><span class="st-v" id="st-ad-c">-</span></button>
 
-            <div class="rp-col rp-panel" id="rp-panel" aria-label="Trading Panel">
-              <button type="button" class="rp-collapse" data-col="panel" aria-label="Trading Panel einklappen (Trading läuft weiter)" title="Trading Panel einklappen (Trading läuft weiter)">«</button>
-              <div class="tp-head">ZWEI-MODI · SCALP &amp; PROTECT</div>
+            <div class="rp-col rp-panel" id="rp-panel" aria-label="Trading Panel" data-i18n-aria="rp.panel">
+              <button type="button" class="rp-collapse" data-col="panel" aria-label="Trading Panel einklappen (Trading läuft weiter)" title="Trading Panel einklappen (Trading läuft weiter)" data-i18n-aria="rp.panelCollapse" data-i18n-title="rp.panelCollapse">«</button>
+              <div class="tp-head" data-i18n="rp.head">ZWEI-MODI · SCALP &amp; PROTECT</div>
               <div class="tp-card tp-mode" id="tp-mode"><b id="tp-mode-l">TREND-HUNTING</b><span id="tp-mode-p"></span></div>
               <div class="tp-card tp-gauge" id="tp-gauge" data-lvl="0">
                 <div class="g-row"><span class="g-tl"><span class="g-title">TRADE PROBABILITY</span><span class="g-mix" id="g-mix">EA 0 · ADD-ONS +0</span></span><span class="g-dir" id="g-dir">---</span><span class="g-pct" id="g-pct">0%</span></div>
-                <div class="g-bar"><i id="g-fill"></i><u title="Schwelle 35 %"></u></div>
-                <div class="g-status" id="g-status">Warte auf Signale…</div>
+                <div class="g-bar"><i id="g-fill"></i><u></u></div>
+                <div class="g-status" id="g-status" data-i18n="rp.st.0">Warte auf Signale…</div>
               </div>
-              <div class="tp-card tp-price" id="tp-price"><span class="sym" id="tp-sym">Warte auf Feed…</span><span class="bid" id="tp-bid">BID: ---</span><span class="sep">|</span><span class="ask" id="tp-ask">ASK: ---</span></div>
+              <div class="tp-card tp-price" id="tp-price"><span class="sym" id="tp-sym" data-i18n="rp.waitFeed">Warte auf Feed…</span><span class="bid" id="tp-bid">BID: ---</span><span class="sep">|</span><span class="ask" id="tp-ask">ASK: ---</span></div>
               <div class="tp-card tp-posx idle" id="tp-posx">
                 <div class="px-row"><div><span class="px-l">ENTRY</span><span class="px-v" id="px-entry">---</span></div><div><span class="px-l">SIZE</span><span class="px-v" id="px-size">---</span></div><div><span class="px-l">PnL</span><span class="px-v pnl" id="px-pnl">---</span></div></div>
                 <div class="ex-row"><span class="ex-t">EXHAUSTION</span><span class="ex-bar"><i id="ex-fill"></i></span><span class="ex-p" id="ex-pct">0%</span></div>
-                <div class="ex-s" id="ex-sig">nur im EXIT-HUNTING aktiv</div>
+                <div class="ex-s" id="ex-sig" data-i18n="rp.exOnly">nur im EXIT-HUNTING aktiv</div>
               </div>
-              <div class="tp-lbl">INDIKATOREN</div>
+              <div class="tp-lbl" data-i18n="rp.ind">INDIKATOREN</div>
               <div class="tp-cards" id="tp-cards"></div>
               <div class="tp-lbl cy">DATA EXPORTER</div>
               <div class="tp-exp" id="tp-exp">
-                <div class="tp-card xc x-pat" id="x-pat"><span class="xc-i">P</span><span class="xc-col"><span class="xc-t">PATTERN</span><span class="xc-v" id="x-pat-v">Kein Pattern</span></span><span class="x-div" id="x-pat-d"></span></div>
-                <div class="tp-card xc x-ea" id="x-ea"><div class="r1"><span class="xc-i">S</span><span class="xc-t">EA SIGNAL</span><span class="ea-d" id="ea-d">NONE</span><span class="ea-s" id="ea-s">0%</span></div><div class="ea-bar"><i id="ea-fill"></i></div><div class="ea-why" id="ea-why">Kein klares Signal</div></div>
+                <div class="tp-card xc x-pat" id="x-pat"><span class="xc-i">P</span><span class="xc-col"><span class="xc-t">PATTERN</span><span class="xc-v" id="x-pat-v" data-i18n="rp.noPattern">Kein Pattern</span></span><span class="x-div" id="x-pat-d"></span></div>
+                <div class="tp-card xc x-ea" id="x-ea"><div class="r1"><span class="xc-i">S</span><span class="xc-t">EA SIGNAL</span><span class="ea-d" id="ea-d">NONE</span><span class="ea-s" id="ea-s">0%</span></div><div class="ea-bar"><i id="ea-fill"></i></div><div class="ea-why" id="ea-why" data-i18n="rp.noClear">Kein klares Signal</div></div>
                 <div class="tp-card xc x-reg" id="x-reg"><span class="xc-col"><span class="xc-t">VOLATILITY</span><span class="xc-v" id="rg-vol">NORMAL</span></span><span class="xc-col"><span class="xc-t">TREND</span><span class="xc-v" id="rg-trend">RANGING</span></span><span class="xc-col" style="text-align:right"><span class="xc-t">ADX</span><span class="xc-v mono" id="rg-adx">0</span></span></div>
               </div>
               <div class="tp-lbl">TRADE LOG</div>
-              <div class="tp-card tp-log" id="tp-log" role="log" aria-live="polite" aria-label="Trade-Log"><p>Noch kein Trade ausgeführt</p></div>
+              <div class="tp-card tp-log" id="tp-log" role="log" aria-live="polite" aria-label="Trade-Log" data-i18n-aria="rp.logLabel"><p class="ph">Noch kein Trade ausgeführt</p></div>
               <div class="tp-btns" id="tp-btns">
                 <button type="button" class="tb b" id="bt-buy">TEST BUY</button>
                 <button type="button" class="tb s" id="bt-sell">TEST SELL</button>
                 <button type="button" class="tb c" id="bt-close">TEST CLOSE</button>
-                <button type="button" class="tb z" id="bt-show" title="Maus fährt zu BUY, SELL und X – ohne zu klicken">ZEIGEN</button>
+                <button type="button" class="tb z" id="bt-show" title="Maus fährt zu BUY, SELL und X – ohne zu klicken" data-i18n="rp.show" data-i18n-title="rp.showTitle">ZEIGEN</button>
               </div>
               <button type="button" class="tp-arm" id="tp-arm" aria-pressed="false">DISARMED - Klicken zum Aktivieren</button>
               <div class="tp-stat" id="tp-stat">Trades: 0 | DISARMED | TREND_HUNTING</div>
             </div>
-            <button type="button" class="rp-strip panel" id="strip-panel" aria-label="Trading Panel ausklappen" hidden><span class="st-ar">»</span><span class="st-v" id="st-p-dir">---</span><span class="st-v st-pct" id="st-p-pct">0%</span><span class="st-mini"><i id="st-p-bar"></i></span><span class="st-v" id="st-p-arm">AUS</span><span class="st-t">TRADING</span></button>
+            <button type="button" class="rp-strip panel" id="strip-panel" aria-label="Trading Panel ausklappen" data-i18n-aria="rp.panelExpand" hidden><span class="st-ar">»</span><span class="st-v" id="st-p-dir">---</span><span class="st-v st-pct" id="st-p-pct">0%</span><span class="st-mini"><i id="st-p-bar"></i></span><span class="st-v" id="st-p-arm">AUS</span><span class="st-t">TRADING</span></button>
 
-            <div class="rp-col rp-mt5" id="rp-mt5" aria-label="MT5 Container">
+            <div class="rp-col rp-mt5" id="rp-mt5" aria-label="MT5 Container" data-i18n-aria="rp.container">
               <div class="mt5-bar" id="mt5-bar"><span class="mt5-ico" aria-hidden="true">📊</span><span class="mt5-t">MT5 CONTAINER</span><span class="mt5-s" id="mt5-status">Chart aus Datenfeed · DOCK holt MT5</span></div>
               <div class="mt5-view" id="mt5-view">
-                <canvas id="rp-chart" role="img" aria-label="Live-Kerzenchart BTCUSDT, 1-Minuten-Kerzen mit Bollinger-Bändern"></canvas>
+                <canvas id="rp-chart" role="img" aria-label="Live-Kerzenchart BTCUSDT, 1-Minuten-Kerzen mit Bollinger-Bändern" data-i18n-aria="rp.chartAria"></canvas>
                 <div class="oc" id="oc" hidden><span class="sell" id="oc-sell"><small>SELL</small><b id="oc-sell-p">---</b></span><span class="lot">0.01</span><span class="buy" id="oc-buy"><small>BUY</small><b id="oc-buy-p">---</b></span></div>
-                <div class="tbx" id="tbx" hidden><div class="tbx-tabs"><span class="on">Handel</span><span>Kontoverlauf</span><span>Journal</span></div><div class="tbx-row" id="tbx-row"><span id="tbx-text">Keine offene Position</span><span class="tbx-x" id="tbx-x">✕</span></div></div>
-                <span class="mt5-tag" id="mt5-tag" hidden>MT5 · schematisch</span>
+                <div class="tbx" id="tbx" hidden><div class="tbx-tabs"><span class="on" data-i18n="rp.tbxTabs.0">Handel</span><span data-i18n="rp.tbxTabs.1">Kontoverlauf</span><span data-i18n="rp.tbxTabs.2">Journal</span></div><div class="tbx-row" id="tbx-row"><span id="tbx-text" data-i18n="rp.tbxEmpty">Keine offene Position</span><span class="tbx-x" id="tbx-x">✕</span></div></div>
+                <span class="mt5-tag" id="mt5-tag" data-i18n="rp.mt5Tag" hidden>MT5 · schematisch</span>
                 <div class="origin" id="origin" aria-hidden="true"><i></i><span>0,0</span></div>
                 <svg class="cal-svg" id="cal-svg" aria-hidden="true"></svg>
                 <div class="rp-cursor" id="rp-cursor" aria-hidden="true"><svg viewBox="0 0 22 22" width="22" height="22"><path d="M3 2 3 17 7 13.5 9.8 19.5 12.4 18.3 9.7 12.6 15 12.6Z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
@@ -919,21 +929,21 @@ ul, ol { margin: 0; padding: 0; }
   </div>
   </div>
   <p class="demo-note" id="demo-note"></p>
-  <div class="wrap co-home" id="co-home"><ol class="co-list" id="co-list" aria-label="Erklärungen zur Vorschau"></ol></div>
+  <div class="wrap co-home" id="co-home"><ol class="co-list" id="co-list" aria-label="Erklärungen zur Vorschau" data-i18n-aria="ui.coList"></ol></div>
 </section>
 
 <!-- ================= ECHTE SCREENSHOTS ================= -->
 <section class="section" id="screens" aria-labelledby="sc-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">02</span><span data-copy="screens.kicker"></span></p>
-      <h2 id="sc-title" data-copy="screens.titel"></h2>
-      <p class="sec-intro" data-copy="screens.intro"></p>
+      <p class="kicker"><span class="no">02</span><span data-i18n="screens.kicker"></span></p>
+      <h2 id="sc-title" data-i18n="screens.titel"></h2>
+      <p class="sec-intro" data-i18n="screens.intro"></p>
     </header>
     <ul class="gal" id="gal"></ul>
   </div>
   <dialog class="lb" id="lb" aria-labelledby="lb-cap">
-    <button type="button" class="lb-x" id="lb-x" aria-label="Schließen">✕</button>
+    <button type="button" class="lb-x" id="lb-x" aria-label="Schließen" data-i18n-aria="ui.close">✕</button>
     <img id="lb-img" alt="" width="1600" height="855">
     <p class="lb-cap" id="lb-cap"></p>
   </dialog>
@@ -943,10 +953,10 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="funktionen" aria-labelledby="fx-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">03</span><span data-copy="funktionen.kicker"></span></p>
-      <h2 id="fx-title" data-copy="funktionen.titel"></h2>
-      <p class="sec-intro" data-copy="funktionen.intro"></p>
-      <div class="dim" aria-hidden="true"><i></i><span>Alle Funktionen · Maßstab 1:1</span><i></i></div>
+      <p class="kicker"><span class="no">03</span><span data-i18n="funktionen.kicker"></span></p>
+      <h2 id="fx-title" data-i18n="funktionen.titel"></h2>
+      <p class="sec-intro" data-i18n="funktionen.intro"></p>
+      <div class="dim" aria-hidden="true"><i></i><span data-i18n="ui.dimAll">Alle Funktionen · Maßstab 1:1</span><i></i></div>
     </header>
     <div id="fx-root"></div>
   </div>
@@ -956,13 +966,13 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="ablauf" aria-labelledby="ab-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">04</span><span data-copy="ablauf.kicker"></span></p>
-      <h2 id="ab-title" data-copy="ablauf.titel"></h2>
-      <p class="sec-intro" data-copy="ablauf.intro"></p>
+      <p class="kicker"><span class="no">04</span><span data-i18n="ablauf.kicker"></span></p>
+      <h2 id="ab-title" data-i18n="ablauf.titel"></h2>
+      <p class="sec-intro" data-i18n="ablauf.intro"></p>
     </header>
     <div class="bp rv">
       <ol class="steps" id="steps"></ol>
-      <div class="bp-tb" aria-hidden="true"><div><b>Zeichnung</b>Ablauf Einrichtung</div><div><b>Blatt</b>1 / 1</div><div><b>Maßstab</b>1 : 1</div><div><b>Gezeichnet</b>NovaMind Studios</div></div>
+      <div class="bp-tb" aria-hidden="true"><div><b data-i18n="ui.tb.0">Zeichnung</b><span data-i18n="ui.tb.1">Ablauf Einrichtung</span></div><div><b data-i18n="ui.tb.2">Blatt</b>1 / 1</div><div><b data-i18n="ui.tb.3">Maßstab</b>1 : 1</div><div><b data-i18n="ui.tb.4">Gezeichnet</b>NovaMind Studios</div></div>
     </div>
   </div>
 </section>
@@ -971,11 +981,11 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="sicherheit" aria-labelledby="si-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">05</span><span data-copy="sicherheit.kicker"></span></p>
-      <h2 id="si-title" data-copy="sicherheit.titel"></h2>
-      <p class="sec-intro" data-copy="sicherheit.intro"></p>
+      <p class="kicker"><span class="no">05</span><span data-i18n="sicherheit.kicker"></span></p>
+      <h2 id="si-title" data-i18n="sicherheit.titel"></h2>
+      <p class="sec-intro" data-i18n="sicherheit.intro"></p>
     </header>
-    <ol class="chain rv" id="chain" aria-label="Prüfkette vor jedem Klick"></ol>
+    <ol class="chain rv" id="chain" aria-label="Prüfkette vor jedem Klick" data-i18n-aria="ui.chainLabel"></ol>
     <ul class="sec-extra rv" id="sec-extra"></ul>
   </div>
 </section>
@@ -984,9 +994,9 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="preise" aria-labelledby="pr-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">06</span><span data-copy="preise.kicker"></span></p>
-      <h2 id="pr-title" data-copy="preise.titel"></h2>
-      <p class="sec-intro" data-copy="preise.intro"></p>
+      <p class="kicker"><span class="no">06</span><span data-i18n="preise.kicker"></span></p>
+      <h2 id="pr-title" data-i18n="preise.titel"></h2>
+      <p class="sec-intro" data-i18n="preise.intro"></p>
     </header>
     <ul class="price-grid rv" id="price-grid"></ul>
     <p class="price-note rv" id="price-note"></p>
@@ -1000,11 +1010,11 @@ ul, ol { margin: 0; padding: 0; }
     <div class="frame dl rv">
       <div class="fi">
         <div>
-          <p class="kicker"><span class="no">07</span><span data-copy="download.kicker"></span></p>
-          <h2 id="dl-title" style="margin-top:14px" data-copy="download.titel"></h2>
-          <p data-copy="download.text"></p>
+          <p class="kicker"><span class="no">07</span><span data-i18n="download.kicker"></span></p>
+          <h2 id="dl-title" style="margin-top:14px" data-i18n="download.titel"></h2>
+          <p data-i18n="download.text"></p>
         </div>
-        <ul class="req" id="req" aria-label="Voraussetzungen"></ul>
+        <ul class="req" id="req" aria-label="Voraussetzungen" data-i18n-aria="ui.reqLabel"></ul>
       </div>
     </div>
   </div>
@@ -1014,9 +1024,9 @@ ul, ol { margin: 0; padding: 0; }
 <section class="section" id="news" aria-labelledby="nw-title">
   <div class="wrap">
     <header class="sec-head rv">
-      <p class="kicker"><span class="no">08</span><span data-copy="news.kicker"></span></p>
-      <h2 id="nw-title" data-copy="news.titel"></h2>
-      <p class="sec-intro" data-copy="news.intro"></p>
+      <p class="kicker"><span class="no">08</span><span data-i18n="news.kicker"></span></p>
+      <h2 id="nw-title" data-i18n="news.titel"></h2>
+      <p class="sec-intro" data-i18n="news.intro"></p>
     </header>
     <ul class="news-list" id="news-list" aria-busy="true">
       <li class="nw"><div class="sk"></div></li><li class="nw"><div class="sk"></div></li><li class="nw"><div class="sk"></div></li>
@@ -1030,13 +1040,13 @@ ul, ol { margin: 0; padding: 0; }
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang"><img src="img/ari-logo.png" width="44" height="44" alt="" loading="lazy"><span><b>ARI</b>TRAINEE</span></a>
+      <a class="logo" href="#top" aria-label="AriTrainee – zum Seitenanfang" data-i18n-aria="ui.logoHome"><img src="img/ari-logo.png" width="44" height="44" alt="" loading="lazy"><span><b>ARI</b>TRAINEE</span></a>
       <p class="foot-c">© NovaMind Studios</p>
     </div>
     <div>
-      <p class="risk"><b>Risikohinweis</b><span data-copy="footer.risiko"></span></p>
-      <p class="foot-s" data-copy="footer.quellen"></p>
-      <p class="foot-s" data-copy="footer.marke"></p>
+      <p class="risk"><b data-i18n="ui.risk">Risikohinweis</b><span data-i18n="footer.risiko"></span></p>
+      <p class="foot-s" data-i18n="footer.quellen"></p>
+      <p class="foot-s" data-i18n="footer.marke"></p>
     </div>
   </div>
 </footer>
@@ -1046,10 +1056,12 @@ ul, ol { margin: 0; padding: 0; }
 document.documentElement.classList.add('js');
 
 /* =====================================================================
-   COPY – alle Werbe- und Erklärtexte an einer Stelle.
-   Entwurf – Texte hier anpassen
+   I18N – alle sichtbaren Texte in Deutsch (de) und Englisch (en).
+   COPY zeigt immer auf die aktive Sprache. Entwurf – Texte hier anpassen
    ===================================================================== */
-const COPY = {
+const I18N = {
+  /* ===================== DEUTSCH ===================== */
+  de: {
   nav: [
     ['#vorschau', 'Live-Vorschau'], ['#screens', 'Screenshots'], ['#funktionen', 'Funktionen'], ['#ablauf', 'So gehst du vor'],
     ['#sicherheit', 'Sicherheit'], ['#preise', 'Preise'], ['#news', 'News']
@@ -1150,6 +1162,7 @@ const COPY = {
   ablauf: {
     kicker: 'So gehst du vor',
     titel: 'Fünf Schritte bis zum ersten ARM',
+    figs: { win: 'WINDOWS 10 / 11', handel: 'HANDEL', toolbox: 'STRG+T · TOOLBOX', noclick: 'OHNE KLICK', auto: 'AUTO-TRADING NACH SIGNAL' },
     intro: 'Einmal einrichten, einmal kalibrieren – danach startest du mit zwei Klicks. Jeder Schritt lässt sich prüfen, bevor etwas gehandelt wird.',
     schritte: [
       { fig: 'install', titel: 'Installieren', tag: 'Einmalig', text: 'AriTrainee auf deinem Windows-10/11-PC installieren und starten. Im Live-Start öffnet es sich im Vollbild auf dem Hauptbildschirm und dockt MT5 automatisch an.' },
@@ -1195,7 +1208,14 @@ const COPY = {
     btnBasis: 'Jetzt holen',
     btnAddon: 'Add-on wählen',
     btnBundle: 'Bundle holen',
-    beliebt: 'ALLE 7 ADD-ONS'
+    beliebt: 'ALLE 7 ADD-ONS',
+    paket: 'Paket', basisName: 'Trainee Basis', addonName: 'Einzelnes Add-on', bundleName: 'Add-on-Bundle',
+    basisListe: ['AriTrainee mit allen Funktionen', 'Bollinger-Add-on inklusive (BB-Touch + Squeeze)', 'Offline-Lizenz-Key'],
+    addonInfo: ['Volumengewichteter Durchschnittspreis', 'Wolke, Tenkan / Kijun', 'Histogramm + Signal-Kreuzung', 'On-Balance Volume + Divergenz', 'Automatische Retracements', 'Stochastik + RSI kombiniert', 'POC, VAH, VAL'],
+    bundleListe: ['Alle {n} Add-ons: {liste}', 'Zusammen mit der Basis: alle 8 Slots aktiv', 'Overlays und Score-Bonus aller Add-ons'],
+    einzeln: 'einzeln', jeAddon: 'je Add-on',
+    hinweis: 'Einmal kaufen – kein Abo, Lizenz läuft offline.',
+    keyNote: 'Keys im Format ARI-XXXX-XXXX-XXXXXXXX · Prüfung offline auf deinem Rechner.'
   },
   download: {
     kicker: 'Download',
@@ -1214,27 +1234,329 @@ const COPY = {
     risiko: 'AriTrainee ist ein Analyse- und Trainingswerkzeug, keine Anlageberatung. Trading birgt Verlustrisiken – handle nur mit Geld, dessen Verlust du verkraften kannst.',
     quellen: 'Kursdaten: Binance bzw. Coinbase (öffentliche Schnittstellen). Schlagzeilen: CoinDesk bzw. Cointelegraph (RSS über rss2json). Alle Angaben ohne Gewähr.',
     marke: 'MetaTrader 5 ist eine Marke der MetaQuotes Ltd.'
+  },
+  meta: {
+    title: 'AriTrainee – Trading Training System',
+    desc: 'AriTrainee von NovaMind Studios: Trading-Training für Windows und MetaTrader 5. Dein Broker, deine Strategie, unser Framework – deterministisch, nachvollziehbar, ohne Abo.'
+  },
+  // Oberflächen-Texte der Seite
+  ui: {
+    skip: 'Zum Inhalt springen', logoHome: 'AriTrainee – zum Seitenanfang', navLabel: 'Hauptnavigation',
+    menuOpen: 'Menü öffnen', menuClose: 'Menü schließen', lang: 'Sprache',
+    ticker: 'Kurse, 24-Stunden-Veränderung', tickerTitle: 'Kurse: {src} · 24-Stunden-Veränderung', tickerOff: 'Kurse gerade nicht erreichbar',
+    tickAria: '{sym} {price} US-Dollar, 24 Stunden {pct} Prozent',
+    facts: 'Eckdaten', lcConnect: 'Verbinde mit Kursdaten …', lcSource: 'Quelle', lcRange: 'Spanne', h24: '24 Std.', min: 'Min.',
+    lcSym: 'BTC / USDT · 1 MIN', lcSymCb: 'BTC / USD · 1 MIN', lcSymSim: 'SIMULIERTER KURS · ZEITRAFFER',
+    badgeConnect: 'VERBINDE', badgeLive: 'LIVE', badgeSim: 'SIMULATION', badgeDelayed: 'VERZÖGERT',
+    heroChart: 'Linienchart Bitcoin in US-Dollar, letzte 150 Minuten',
+    pulse: 'MARKT-PULS', pulseLabel: 'Laufband mit Schlagzeilen',
+    btnCo: 'Erklärungen ein/aus', tour: 'Rundgang', tourRun: 'Rundgang läuft – stoppen', tourStart: 'Rundgang starten', toolsLabel: 'Steuerung der Vorschau',
+    feed: 'Feed', feedConnecting: 'verbinde …', feedSim: 'Simulation (keine Live-Kurse erreichbar)', feedLive: 'live', feedOld: 'FEED ALT',
+    coList: 'Erklärungen zur Vorschau', dimAll: 'Alle Funktionen · Maßstab 1:1',
+    tb: ['Zeichnung', 'Ablauf Einrichtung', 'Blatt', 'Maßstab', 'Gezeichnet'],
+    chainLabel: 'Prüfkette vor jedem Klick', start: 'START', result: 'ERGEBNIS', check: 'PRÜFUNG',
+    reqLabel: 'Voraussetzungen', enlarge: 'vergrößern', close: 'Schließen', fig: 'FIG.',
+    newsOpen: 'Artikel öffnen ↗ (neuer Tab)', newsLoaded: 'geladen', newsOriginal: 'Schlagzeilen im Original (Englisch)',
+    risk: 'Risikohinweis',
+    now: 'gerade eben', minAgo: 'vor {n} Min.', hAgo: 'vor {n} Std.', dAgo: 'vor {n} Tag', dsAgo: 'vor {n} Tagen'
+  },
+  // Texte in der Nachbildung des Trainee-Fensters
+  rp: {
+    region: 'Nachbildung des AriTrainee-Fensters mit Live-Kursen',
+    addonBar: 'Add-on-Leiste', addonsCollapse: 'Add-on-Leiste einklappen', addonsExpand: 'Add-on-Leiste ausklappen',
+    panel: 'Trading Panel', panelCollapse: 'Trading Panel einklappen (Trading läuft weiter)', panelExpand: 'Trading Panel ausklappen',
+    container: 'MT5 Container', calTitle: 'XY-Kalibrierung starten', dockTitle: 'MT5 Docking starten/stoppen',
+    slots: 'INDIKATOR-SLOTS', active: 'AKTIV', cons: 'KONSENS',
+    slotTags: { bb: 'BB-Touch + Squeeze-Erkennung', vwap: 'Volumengewichteter Durchschnittspreis', ichimoku: 'Wolke, Tenkan- / Kijun-Kreuzung', macd: 'Histogramm + Signal-Kreuzung', obv: 'On-Balance Volume + Divergenz', fibo: 'Automatische Retracement-Level', stochrsi: 'Stochastik + RSI kombiniert', vprofile: 'POC, VAH, VAL – Volumen nach Preis' },
+    slotOn: '{name} – aktiv (Basis, gratis)', slotOff: '{name} – gesperrt, {price}. Details öffnen',
+    unlock: 'Im Trainee freischalten', once: 'einmalig', toPrices: 'Zu den Preisen →', shop: 'Add-on-Shop', bundle: 'Alle {n} Add-ons im Bundle',
+    head: 'ZWEI-MODI · SCALP & PROTECT', ind: 'INDIKATOREN',
+    st: ['Warte auf Signale…', 'Signal nähert sich…', 'Aufbau läuft…', 'TRADE!'],
+    waitFeed: 'Warte auf Feed…', exOnly: 'nur im EXIT-HUNTING aktiv', noSignal: 'Kein Signal', warn: 'Warnung',
+    noPattern: 'Kein Pattern', divBull: 'Bull. Divergenz', divBear: 'Bear. Divergenz', noClear: 'Kein klares Signal',
+    noTrade: 'Noch kein Trade ausgeführt', logLabel: 'Trade-Log',
+    show: 'ZEIGEN', showTitle: 'Maus fährt zu BUY, SELL und X – ohne zu klicken',
+    disarmed: 'DISARMED - Klicken zum Aktivieren', armed: 'PAPER ARMED - SIMULIERTER HANDEL', missingCal: 'FEHLT KALIBRIERUNG - Erst CAL!',
+    off: 'AUS', paper: 'PAPER',
+    mt5Feed: 'Chart aus Datenfeed · DOCK holt MT5', mt5Search: 'Suche MT5...', mt5Docked: '✓ Gedockt: MT5 · schematisch', mt5Tag: 'MT5 · schematisch',
+    tbxTabs: ['Handel', 'Kontoverlauf', 'Journal'], tbxEmpty: 'Keine offene Position',
+    chartWait: 'Warte auf Kursdaten …', chartLock: '🔒 VWAP · ICHIMOKU · FIBO · VOL PROFILE als Add-on im Chart',
+    chartAria: 'Live-Kerzenchart BTCUSDT, 1-Minuten-Kerzen mit Bollinger-Bändern',
+    calHead: 'NULLPUNKT 0,0 · DPI {dpi} %',
+    dims: { addons: 'ADD-ON-LEISTE', addonsS: 'ADD-ONS', panel: 'TRADING PANEL', panelS: 'PANEL', mt5: 'MT5 CONTAINER', mt5S: 'MT5' },
+    exh: { wick: 'Docht', div: 'RSI-Divergenz', vol: 'Volume-Spike', bb: 'BB-Touch', rsi: 'RSI-Extrem' },
+    log: {
+      dock: 'DOCK · MT5 angedockt und festgehalten', undock: 'DOCK aus · eingebauter Chart aktiv',
+      cal: 'CAL · Nullpunkt = MT5 oben links · BUY, SELL, X anklicken', calOk: 'CALIBRATED · 3 Punkte relativ zum Nullpunkt · DPI {dpi} %',
+      showNoCal: 'ZEIGEN: Nicht kalibriert! Erst CAL drücken.', showOk: 'ZEIGEN OK · BUY ✓ SELL ✓ X ✓ · ohne Klick',
+      testNoCal: 'TEST {k}: Nicht kalibriert! Erst CAL drücken.', testOk: 'TEST {k} · Klickweg OK · Vorschau: kein Auftrag',
+      armNoCal: 'ARM: Nicht kalibriert – erst CAL drücken.', armOn: 'ARM · Papier-Modus: Einstiege nur simuliert', armOff: 'DISARMED · Auto-Trading aus', dropped: 'Papier-Position verworfen',
+      blocked: '{dir} GEBLOCKT · ADX {adx} · Trend {trend} · kein Counter-Trend', down: 'abwärts', up: 'aufwärts',
+      entry: 'EA {dir} @ {str}% · Papier · {why}', exit: 'AUSSTIEG · {why} · {pnl} Pkt. · Papier', bbInfo: 'BB · Basis-Add-on aktiv · {v}',
+      why: { sl: 'STOP-LOSS', tp: 'GEWINNZIEL', flip: 'SIGNALWECHSEL', exh: 'EXHAUSTION {p}%', time: 'MAX. HALTEZEIT' }
+    }
+  }
+  },
+  /* ===================== ENGLISH ===================== */
+  en: {
+  nav: [
+    ['#vorschau', 'Live preview'], ['#screens', 'Screenshots'], ['#funktionen', 'Features'], ['#ablauf', 'How it works'],
+    ['#sicherheit', 'Safety'], ['#preise', 'Pricing'], ['#news', 'News']
+  ],
+  hero: {
+    kicker: 'NovaMind Studios · Windows · MetaTrader 5',
+    zeile1: 'Your broker.',
+    zeile2: 'Your strategy.',
+    zeile3: 'Our framework.',
+    sub: 'Refine your strategy – test it 1:1 with your own broker, exactly the way you already work with MT5.',
+    cta1: 'Get it now',
+    cta2: 'See the features',
+    fakten: ['8 add-on slots', 'Any MT5 broker', 'Offline license', 'No subscription']
+  },
+  taglines: [
+    'Deterministic. Traceable. Yours.',
+    'No subscription. No server. Your machine.',
+    'SHOW first, then click.',
+    'Every click has a reason – and it is in the trade log.',
+    'Your MT5 stays your MT5. The Trainee only moves the mouse.',
+    'Calibrate once. Any monitor, any scaling.',
+    'Signals you can recalculate yourself.',
+    'Rules over gut feeling – click by click.'
+  ],
+  vorschau: {
+    kicker: 'Live preview',
+    titel: 'The Trainee at work',
+    intro: 'Real BTCUSDT one-minute candles, computed live just like in the Trainee: oscillators, EA signal, total score. The numbered lines explain every area – the tour shows docking, calibration, SHOW and ARM.',
+    hinweisLive: 'Demo · web preview with live prices · no trading',
+    hinweisSim: 'Demo · web preview with simulated prices · no trading'
+  },
+  callouts: [
+    { sel: '#rp-title', side: 'left', t: 'Header & running light', d: 'ARITRAINEE · Trading Training System in a frame with a running light and bevelled corners.' },
+    { sel: '#rp-addons', side: 'left', t: 'Add-on bar', d: '8 slots. Bollinger is active for free; locked slots show a lock and the price.' },
+    { sel: '.rp-collapse[data-col="addons"]', side: 'left', t: 'Collapse « »', d: 'When space runs short, bar and panel fold into slim strips – trading keeps running.' },
+    { sel: '#tp-mode', side: 'left', t: 'Mode', d: 'TREND-HUNTING waits for an entry, EXIT-HUNTING manages the open position.' },
+    { sel: '#tp-gauge', side: 'left', t: 'Trade probability', d: 'Total score = EA master signal + add-on bonus, with direction LONG/SHORT.' },
+    { sel: '#tp-price', side: 'left', t: 'Price strip', d: 'Symbol, BID and ASK – live from the feed.' },
+    { sel: '#tp-posx', side: 'left', t: 'Position & exhaustion', d: 'Entry, size, PnL; in exit mode the meter measures how tired the move is.' },
+    { sel: '#tp-cards', side: 'left', t: 'Indicators', d: 'RSI, RVI, Williams %R, MFI: value, BUY/SELL hint, score bar, contribution.' },
+    { sel: '#tp-exp', side: 'left', t: 'Data exporter', d: 'Pattern, EA signal with its reasons, and regime – straight from the MT5 exporter.' },
+    { sel: '#tp-log', side: 'left', t: 'Trade log', d: 'Every action with time and reason – including every click that did not happen.' },
+    { sel: '#tp-btns', side: 'left', t: 'Test · Show · Arm', d: 'TEST clicks once, SHOW visits the targets without clicking, ARM switches auto-trading.' },
+    { sel: '#origin', side: 'right', t: 'Origin', d: 'Top-left of MT5. BUY, SELL and X are stored relative to it – including DPI.' },
+    { sel: '#mt5-status', side: 'right', t: 'MT5 container', d: 'Your real MT5 sits here, docked and held in place. Without MT5: built-in chart.' },
+    { sel: '#rp-cal', side: 'right', t: 'Status · CAL · DOCK', d: 'READY, CALIBRATED or MT5 DOCKED. CAL calibrates, DOCK pulls MT5 into the window.' },
+    { sel: '#mt5-view', side: 'right', t: 'Chart overlays', d: 'Active add-ons draw into the chart – here the Bollinger Bands.', anchor: 'tr' }
+  ],
+  screens: {
+    kicker: 'Real screenshots',
+    titel: 'The real app',
+    intro: 'Real screenshots of the Windows app in presentation mode: simulated prices, paper trading, no clicks in MT5. Click to enlarge.',
+    zu: 'Close',
+    bilder: [
+      { src: 'img/trainee-start.jpg', w: 1600, h: 855, cls: 'feat', t: 'Start', cap: 'Bollinger is active; the other seven add-ons are locked and show their price.', alt: 'AriTrainee main window: add-on bar with locked slots, trading panel with trade probability and indicators, candlestick chart with Bollinger Bands on the right.' },
+      { src: 'img/dialog-kaufen.jpg', w: 720, h: 767, cls: '', t: 'Purchase dialog', cap: 'Locked add-on (VWAP): price, description and a field for the license key.', alt: 'Dialog for the VWAP add-on with description, price 7 USD one-time, a buy button and a license key field.' },
+      { src: 'img/trainee-addons.jpg', w: 1600, h: 855, cls: 'box', t: 'Add-ons active', cap: 'VWAP, Fibonacci and Volume Profile unlocked – their lines and levels in the chart.', alt: 'Main window with four active add-ons; the chart shows the VWAP line, Fibonacci levels and volume profile bars.' },
+      { src: 'img/trainee-paper.jpg', w: 1600, h: 855, cls: 'box', t: 'Paper trading', cap: 'Presentation mode with paper trading: same EA logic, simulated prices, no clicks.', alt: 'Main window in presentation mode with active add-ons and indicator cards.' },
+      { src: 'img/dialog-info.jpg', w: 720, h: 576, cls: 'box', t: 'Info dialog', cap: 'Active add-on (Fibonacci Auto) with live signal, swing and next level.', alt: 'Info dialog for the active Fibonacci Auto add-on with signal, strength, swing and the next Fibonacci level.' }
+    ]
+  },
+  funktionen: {
+    kicker: 'Features',
+    titel: 'Every feature, explained precisely',
+    intro: 'From the running-light frame to the license key: here is what every part of the Trainee does – and why.',
+    gruppen: [
+      { titel: 'Interface', karten: [
+        { icon: 'frame', breit: true, titel: 'Header & status', text: 'At the top you see **ARITRAINEE · Trading Training System** and the status: **READY**, **CALIBRATED** (click targets stored) or **MT5 DOCKED** (MT5 sits inside the window). **CAL** starts the calibration, **DOCK** pulls MT5 into the Trainee. The running light around the frame tells you: the Trainee is running.', specs: ['READY · CALIBRATED · MT5 DOCKED', 'CAL = calibration', 'DOCK = dock MT5'] },
+        { icon: 'container', titel: 'MT5 container', text: 'On the right sits your **real MetaTrader 5** – docked and held exactly in place. As long as no MT5 is docked, the container shows a built-in chart from the data feed.', specs: ['MT5 stays the original'] },
+        { icon: 'strips', titel: 'Small screens', text: 'When space runs short, first the add-on bar and then the trading panel fold into **slim strips**. Use **«** and **»** to switch yourself. The trading logic keeps running unchanged while collapsed.', specs: ['« collapse', '» expand'] },
+        { icon: 'log', breit: true, titel: 'Trade log & status line', text: 'Every action is written to the **trade log** with time and reason – including a click that was skipped for safety reasons. The status line shows trades, ARM state and mode.', specs: ['Trades · ARMED/DISARMED · mode'] }
+      ] },
+      { titel: 'Signals & score', karten: [
+        { icon: 'gauge', breit: true, titel: 'Trade probability', text: 'The total score is **EA master signal + add-on bonus**, shown like “EA 70 · ADD-ONS +10” – with direction **LONG** or **SHORT** and a percentage. The status line moves from “Waiting for signals…” via “Signal approaching…” and “Building up…” to “TRADE!”.', specs: ['Score = EA + add-on bonus'] },
+        { icon: 'mode', titel: 'Two modes', text: '**TREND-HUNTING** waits for an entry. As soon as a position is open, the panel switches to **EXIT-HUNTING** and manages it until the exit.', specs: ['Mode 1 · entry', 'Mode 2 · exit'] },
+        { icon: 'cards', titel: 'Four indicator cards', text: '**RSI (7)**, **RVI (10)**, **Williams %R** and **MFI (14)** – each with value, BUY/SELL hint, score bar and contribution. You see at a glance which oscillator is pulling.', specs: ['Value · hint · score · contribution'] },
+        { icon: 'exporter', titel: 'Data exporter', text: '**Pattern:** hammer, pin bar, engulfing, morning/evening star, doji – plus RSI divergence. **EA signal:** direction, strength and the reasons behind it. **Regime:** volatility, trend and ADX.', specs: ['Pattern', 'EA signal', 'Regime'] },
+        { icon: 'exhaust', titel: 'Exhaustion meter', text: 'In exit mode the Trainee checks whether the move is running out of steam: **wick, RSI divergence, volume spike, BB touch** and **RSI extreme** are weighted into one percentage.', specs: ['EXIT-HUNTING only'] },
+        { icon: 'price', titel: 'Price strip & position card', text: '**Symbol, BID and ASK** update live. The position card shows **entry, size and PnL** of the open position.', specs: ['BID · ASK', 'Entry · size · PnL'] },
+        { icon: 'strategy', breit: true, titel: 'Strategy “Scalp & Protect”', text: '**Open → Profit → Close → Repeat.** Mode 1 enters when the EA signal is strong and the oscillators agree – an **ADX filter** blocks entries against a strong trend. Mode 2 exits on **profit target, stop loss, maximum hold time or exhaustion**.', note: 'A rule set, not a promise: stop-loss exits are part of it too.' }
+      ] },
+      { titel: 'MT5 & mouse control', karten: [
+        { icon: 'origin', breit: true, titel: 'Origin & calibration', text: 'The **origin** is the top-left corner of the MT5 window. **CAL** stores BUY, SELL and the close X relative to it – **including monitor DPI**. That is why the clicks land on any screen, any monitor and any scaling.', specs: ['Origin = MT5 top-left', 'DPI-safe'] },
+        { icon: 'cursor', titel: 'Mouse like a human', text: 'The Trainee operates MT5 with the mouse: it **glides visibly** to the button and clicks – just like you would. You can always see what is happening.', specs: ['Visible mouse movement'] },
+        { icon: 'buttons', breit: true, titel: 'TEST · SHOW · ARM', text: '**TEST BUY / SELL / CLOSE** performs one real click – the same way auto-trading does. **SHOW** moves to BUY, SELL and X **without clicking**. **ARM** switches auto-trading on signal on or off.', specs: ['SHOW = no click'] },
+        { icon: 'broker', titel: 'Any MT5 broker', text: 'Works with **any broker that offers MetaTrader 5** – practice or live account. You keep trading with your broker, on your terms.', specs: ['Practice & live account'] }
+      ] },
+      { titel: 'Data, add-ons & license', karten: [
+        { icon: 'feed', titel: 'Data feed from MT5', text: 'An Expert Advisor (the **exporter**) writes one JSON file per symbol and timeframe: **OHLCV, RSI, RVI, Williams %R, MFI, Stochastic, Bollinger, ATR, ADX**, candle patterns, divergence, regime and the EA reversal signal. The Trainee finds the file on its own. The exporter does not trade.', specs: ['JSON per symbol & timeframe', 'Found automatically'] },
+        { icon: 'addons', breit: true, titel: 'Add-on bar', text: '8 slots: **Bollinger Bands** (base, free: BB touch + squeeze), **VWAP**, **Ichimoku Cloud**, **MACD**, **OBV** (on-balance volume + divergence), **Fibonacci Auto** (retracements), **Stochastic RSI** and **Volume Profile** (POC/VAH/VAL). Locked slots show a lock and the price; a click opens the shop dialog with key entry. Active slots show a live value, direction colour and score bar.', specs: ['ACTIVE x/8', 'CONSENSUS LONG/SHORT %'] },
+        { icon: 'overlay', titel: 'Add-ons in the chart', text: 'Active add-ons add a **bonus to the total score** and draw into the chart: **VWAP line, Tenkan/Kijun, Fibonacci levels** and the **volume profile histogram**.', specs: ['Score bonus', 'Chart overlays'] },
+        { icon: 'sim', titel: 'Presentation mode', text: 'Present or practise without MT5: a **simulated market with the same EA logic** and paper trading – without a single click.', specs: ['Paper trading', 'No clicks'] },
+        { icon: 'key', titel: 'Offline license', text: 'Unlock with a key in the format **ARI-XXXX-XXXX-XXXXXXXX**. The check runs offline on your machine: **no subscription, no server**.', specs: ['ARI-XXXX-XXXX-XXXXXXXX'] }
+      ] }
+    ]
+  },
+  ablauf: {
+    kicker: 'How it works',
+    titel: 'Five steps to your first ARM',
+    figs: { win: 'WINDOWS 10 / 11', handel: 'TRADE', toolbox: 'CTRL+T · TOOLBOX', noclick: 'NO CLICK', auto: 'AUTO-TRADING ON SIGNAL' },
+    intro: 'Set up once, calibrate once – after that you start with two clicks. Every step can be checked before anything is traded.',
+    schritte: [
+      { fig: 'install', titel: 'Install', tag: 'Once', text: 'Install and start AriTrainee on your Windows 10/11 PC. In live mode it opens full screen on the main display and docks MT5 automatically.' },
+      { fig: 'mt5', titel: 'Set up MT5', tag: 'Once', punkte: [
+        'Copy the exporter EA into **MQL5\\Experts**, compile it in MetaEditor ([[F7]]) and drag it onto a chart. Algo trading does not need to be enabled for this.',
+        'Turn on One Click Trading: **Tools → Options → Trade**, then press [[Alt+T]] in the chart.',
+        'Keep the Toolbox open on the “Trade” tab ([[Ctrl+T]]) – that is where the close X lives.'
+      ] },
+      { fig: 'cal', titel: 'CAL · origin', tag: 'Per PC', text: 'Press CAL: MT5 is docked and fills the container. Then click **BUY**, **SELL** and the **X** one after another. Everything is stored relative to the origin – including DPI.' },
+      { fig: 'zeigen', titel: 'SHOW', tag: 'Check', text: 'The mouse visits BUY, SELL and X – **without clicking**. This lets you check the calibration without triggering a trade. Optionally run TEST BUY / SELL / CLOSE afterwards, ideally on a practice account first.' },
+      { fig: 'arm', titel: 'ARM', tag: 'Go', text: 'ARM switches auto-trading on signal on. The mouse movement stays visible and every step is written to the trade log. Click ARM again to switch it off.' }
+    ]
+  },
+  sicherheit: {
+    kicker: 'Safety',
+    titel: 'It only clicks when everything checks out',
+    intro: 'Before every mouse click, a fixed chain of checks runs. If one check fails, there is no click – and the reason goes into the trade log.',
+    kette: [
+      { typ: 'start', t: 'Signal', d: 'An entry, an exit or a TEST click is due.' },
+      { t: 'Real MT5?', d: 'Only the real MT5 program counts. A browser tab with “MetaTrader” in its title does not.', nein: 'No → no click' },
+      { t: 'Not minimized?', d: 'If MT5 is minimized, it is restored – the click waits for the next signal.', nein: 'Minimized → restore, no click' },
+      { t: 'Size fits?', d: 'If MT5 is much smaller than at calibration, its layout may have rearranged.', nein: 'Too small → no click' },
+      { t: 'Target clear?', d: 'MT5 is brought to the front first. The target point must lie unobstructed on the MT5 window.', nein: 'Covered → no click' },
+      { t: 'Feed fresh?', d: 'If the exporter stops writing, there are no new entries. The panel shows a stale-feed warning; closing still works.', nein: 'Stale → no entry' },
+      { typ: 'end', t: 'Click', d: 'The mouse glides to the target and clicks – visible and traceable.' }
+    ],
+    extras: [
+      ['SHOW first', 'Check the calibration at any time without clicking – BUY, SELL and X are only visited.'],
+      ['ARM on purpose', 'Auto-trading only runs once you have switched on ARM. One click switches it off again.'],
+      ['Everything logged', 'Every executed and every refused click is logged with time and reason.']
+    ]
+  },
+  preise: {
+    kicker: 'Add-ons & pricing',
+    titel: 'Buy once. Use offline.',
+    intro: 'The Trainee with the Bollinger add-on as the base – unlock further indicators one by one or as a bundle.',
+    basisText: 'The complete Trainee with every feature on this page.',
+    addonText: 'Unlock each additional add-on individually.',
+    bundleText: 'All seven additional add-ons at once.',
+    statt: 'instead of',
+    einmalig: 'one-time',
+    je: 'per',
+    btnBasis: 'Get it now',
+    btnAddon: 'Choose add-on',
+    btnBundle: 'Get the bundle',
+    beliebt: 'ALL 7 ADD-ONS',
+    paket: 'Package', basisName: 'Trainee Base', addonName: 'Single add-on', bundleName: 'Add-on bundle',
+    basisListe: ['AriTrainee with all features', 'Bollinger add-on included (BB touch + squeeze)', 'Offline license key'],
+    addonInfo: ['Volume weighted average price', 'Cloud, Tenkan / Kijun', 'Histogram + signal cross', 'On-balance volume + divergence', 'Automatic retracements', 'Stochastic + RSI combined', 'POC, VAH, VAL'],
+    bundleListe: ['All {n} add-ons: {liste}', 'Together with the base: all 8 slots active', 'Overlays and score bonus of every add-on'],
+    einzeln: 'individually', jeAddon: 'per add-on',
+    hinweis: 'Buy once – no subscription, the license works offline.',
+    keyNote: 'Keys in the format ARI-XXXX-XXXX-XXXXXXXX · checked offline on your machine.'
+  },
+  download: {
+    kicker: 'Download',
+    titel: 'Ready when you are.',
+    text: 'The download, including the license purchase, will appear here soon. Until then: explore the live preview and get your MT5 ready.',
+    req: [['System', 'Windows 10 or 11'], ['Platform', 'MetaTrader 5 with a broker of your choice'], ['Account', 'Practice or live account'], ['License', 'Offline key, no subscription']]
+  },
+  news: {
+    kicker: 'Market pulse',
+    titel: 'Market news',
+    intro: 'Current headlines from the crypto market – loaded live, with source and time for each.',
+    fehler: 'No headlines are reachable right now. Until then, the ticker shows our taglines.',
+    quelle: 'Headline source'
+  },
+  footer: {
+    risiko: 'AriTrainee is an analysis and training tool, not investment advice. Trading involves the risk of loss – only trade with money you can afford to lose.',
+    quellen: 'Price data: Binance or Coinbase (public APIs). Headlines: CoinDesk or Cointelegraph (RSS via rss2json). All information without guarantee.',
+    marke: 'MetaTrader 5 is a trademark of MetaQuotes Ltd.'
+  },
+  meta: {
+    title: 'AriTrainee – Trading Training System',
+    desc: 'AriTrainee by NovaMind Studios: trading training for Windows and MetaTrader 5. Your broker, your strategy, our framework – deterministic, traceable, no subscription.'
+  },
+  ui: {
+    skip: 'Skip to content', logoHome: 'AriTrainee – back to top', navLabel: 'Main navigation',
+    menuOpen: 'Open menu', menuClose: 'Close menu', lang: 'Language',
+    ticker: 'Prices, 24-hour change', tickerTitle: 'Prices: {src} · 24-hour change', tickerOff: 'Prices currently unavailable',
+    tickAria: '{sym} {price} US dollars, 24 hours {pct} percent',
+    facts: 'Key facts', lcConnect: 'Connecting to price data …', lcSource: 'Source', lcRange: 'Range', h24: '24 h', min: 'min',
+    lcSym: 'BTC / USDT · 1 MIN', lcSymCb: 'BTC / USD · 1 MIN', lcSymSim: 'SIMULATED PRICE · TIME-LAPSE',
+    badgeConnect: 'CONNECTING', badgeLive: 'LIVE', badgeSim: 'SIMULATION', badgeDelayed: 'DELAYED',
+    heroChart: 'Line chart of bitcoin in US dollars, last 150 minutes',
+    pulse: 'MARKET PULSE', pulseLabel: 'Headline ticker',
+    btnCo: 'Explanations on/off', tour: 'Tour', tourRun: 'Tour running – stop', tourStart: 'Start tour', toolsLabel: 'Preview controls',
+    feed: 'Feed', feedConnecting: 'connecting …', feedSim: 'simulation (no live prices reachable)', feedLive: 'live', feedOld: 'FEED STALE',
+    coList: 'Explanations for the preview', dimAll: 'All features · scale 1:1',
+    tb: ['Drawing', 'Setup sequence', 'Sheet', 'Scale', 'Drawn by'],
+    chainLabel: 'Checks before every click', start: 'START', result: 'RESULT', check: 'CHECK',
+    reqLabel: 'Requirements', enlarge: 'enlarge', close: 'Close', fig: 'FIG.',
+    newsOpen: 'Open article ↗ (new tab)', newsLoaded: 'loaded', newsOriginal: 'original headlines',
+    risk: 'Risk notice',
+    now: 'just now', minAgo: '{n} min ago', hAgo: '{n} h ago', dAgo: '{n} day ago', dsAgo: '{n} days ago'
+  },
+  rp: {
+    region: 'Replica of the AriTrainee window with live prices',
+    addonBar: 'Add-on bar', addonsCollapse: 'Collapse add-on bar', addonsExpand: 'Expand add-on bar',
+    panel: 'Trading panel', panelCollapse: 'Collapse trading panel (trading keeps running)', panelExpand: 'Expand trading panel',
+    container: 'MT5 container', calTitle: 'Start XY calibration', dockTitle: 'Start/stop MT5 docking',
+    slots: 'INDICATOR SLOTS', active: 'ACTIVE', cons: 'CONSENSUS',
+    slotTags: { bb: 'BB touch + squeeze detection', vwap: 'Volume weighted average price', ichimoku: 'Cloud, Tenkan / Kijun cross', macd: 'Histogram + signal cross', obv: 'On-balance volume + divergence', fibo: 'Automatic retracement levels', stochrsi: 'Stochastic + RSI combined', vprofile: 'POC, VAH, VAL – volume by price' },
+    slotOn: '{name} – active (base, free)', slotOff: '{name} – locked, {price}. Open details',
+    unlock: 'Unlock in the Trainee', once: 'one-time', toPrices: 'See pricing →', shop: 'Add-on shop', bundle: 'All {n} add-ons in the bundle',
+    head: 'TWO MODES · SCALP & PROTECT', ind: 'INDICATORS',
+    st: ['Waiting for signals…', 'Signal approaching…', 'Building up…', 'TRADE!'],
+    waitFeed: 'Waiting for feed…', exOnly: 'only active in EXIT-HUNTING', noSignal: 'No signal', warn: 'Warning',
+    noPattern: 'No pattern', divBull: 'Bull. divergence', divBear: 'Bear. divergence', noClear: 'No clear signal',
+    noTrade: 'No trade executed yet', logLabel: 'Trade log',
+    show: 'SHOW', showTitle: 'Mouse moves to BUY, SELL and X – without clicking',
+    disarmed: 'DISARMED - Click to activate', armed: 'PAPER ARMED - SIMULATED TRADING', missingCal: 'CALIBRATION MISSING - Run CAL first!',
+    off: 'OFF', paper: 'PAPER',
+    mt5Feed: 'Chart from data feed · DOCK fetches MT5', mt5Search: 'Searching for MT5...', mt5Docked: '✓ Docked: MT5 · schematic', mt5Tag: 'MT5 · schematic',
+    tbxTabs: ['Trade', 'History', 'Journal'], tbxEmpty: 'No open position',
+    chartWait: 'Waiting for price data …', chartLock: '🔒 VWAP · ICHIMOKU · FIBO · VOL PROFILE as chart add-ons',
+    chartAria: 'Live candlestick chart BTCUSDT, 1-minute candles with Bollinger Bands',
+    calHead: 'ORIGIN 0,0 · DPI {dpi} %',
+    dims: { addons: 'ADD-ON BAR', addonsS: 'ADD-ONS', panel: 'TRADING PANEL', panelS: 'PANEL', mt5: 'MT5 CONTAINER', mt5S: 'MT5' },
+    exh: { wick: 'Wick', div: 'RSI divergence', vol: 'Volume spike', bb: 'BB touch', rsi: 'RSI extreme' },
+    log: {
+      dock: 'DOCK · MT5 docked and held in place', undock: 'DOCK off · built-in chart active',
+      cal: 'CAL · origin = MT5 top-left · click BUY, SELL, X', calOk: 'CALIBRATED · 3 points relative to the origin · DPI {dpi} %',
+      showNoCal: 'SHOW: not calibrated! Press CAL first.', showOk: 'SHOW OK · BUY ✓ SELL ✓ X ✓ · no click',
+      testNoCal: 'TEST {k}: not calibrated! Press CAL first.', testOk: 'TEST {k} · click path OK · preview: no order',
+      armNoCal: 'ARM: not calibrated – press CAL first.', armOn: 'ARM · paper mode: entries are only simulated', armOff: 'DISARMED · auto-trading off', dropped: 'Paper position discarded',
+      blocked: '{dir} BLOCKED · ADX {adx} · trend {trend} · no counter-trend', down: 'down', up: 'up',
+      entry: 'EA {dir} @ {str}% · paper · {why}', exit: 'EXIT · {why} · {pnl} pts · paper', bbInfo: 'BB · base add-on active · {v}',
+      why: { sl: 'STOP LOSS', tp: 'PROFIT TARGET', flip: 'SIGNAL FLIP', exh: 'EXHAUSTION {p}%', time: 'MAX HOLD TIME' }
+    }
+  }
   }
 };
 
+/* Sprache wählen: ?lang=de|en, sonst gespeicherte Wahl, sonst Browsersprache (de* → DE, alles andere → EN) */
+function pickLang() {
+  let l = '';
+  try { l = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { /* egal */ }
+  if (!l) { try { l = localStorage.getItem('ari-lang') || ''; } catch (e) { /* kein Speicher verfügbar */ } }
+  if (!l) l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+  return l === 'de' ? 'de' : 'en';
+}
+let LANG = pickLang();
+let COPY = I18N[LANG];
+/* Text aus der aktiven Sprache holen (Rückfall: Deutsch); trf ersetzt {platzhalter} */
+function tr(path) { const v = getPath(COPY, path); return v !== undefined ? v : getPath(I18N.de, path); }
+function trf(path, vars) { return String(tr(path)).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] !== undefined ? vars[k] : m)); }
+
 /* =====================================================================
    PRICING – Preise (Platzhalter, keine Zahlung). Hier anpassen.
+   Texte zu den Paketen stehen in I18N.de/en.preise
    ===================================================================== */
 const PRICING = {
   waehrung: 'USD',
-  basis: { name: 'Trainee Basis', preis: 20, inklusive: ['AriTrainee mit allen Funktionen', 'Bollinger-Add-on inklusive (BB-Touch + Squeeze)', 'Offline-Lizenz-Key'] },
-  addon: { name: 'Einzelnes Add-on', preis: 7 },
-  bundle: { name: 'Add-on-Bundle', preis: 39, anzahl: 7 },
-  addons: [
-    ['VWAP', 'Volumengewichteter Durchschnittspreis'],
-    ['Ichimoku Cloud', 'Wolke, Tenkan / Kijun'],
-    ['MACD', 'Histogramm + Signal-Kreuzung'],
-    ['OBV', 'On-Balance Volume + Divergenz'],
-    ['Fibonacci Auto', 'Automatische Retracements'],
-    ['Stochastic RSI', 'Stochastik + RSI kombiniert'],
-    ['Volume Profile', 'POC, VAH, VAL']
-  ],
-  hinweis: 'Einmal kaufen – kein Abo, Lizenz läuft offline.',
+  basis: { preis: 20 },
+  addon: { preis: 7 },
+  bundle: { preis: 39, anzahl: 7 },
+  addons: ['VWAP', 'Ichimoku Cloud', 'MACD', 'OBV', 'Fibonacci Auto', 'Stochastic RSI', 'Volume Profile'],
   link: '#download'   // PLATZHALTER: später Shop-/Download-Link
 };
 
@@ -1317,17 +1639,17 @@ function fetchJSON(url, ms) {
     .finally(() => clearTimeout(t));
 }
 const nf = {};
-function fmtDE(v, d) {
-  const key = 'd' + d;
-  if (!nf[key]) nf[key] = new Intl.NumberFormat('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+function fmtDE(v, d) {   // Zahlenformat der aktiven Sprache (1.234,56 bzw. 1,234.56)
+  const loc = LANG === 'de' ? 'de-DE' : 'en-US', key = loc + d;
+  if (!nf[key]) nf[key] = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
   return nf[key].format(v);
 }
 function fmtAxis(p) { // wie in der App: 97'123.45
   const s = Math.abs(p).toFixed(2).split('.');
   return (p < 0 ? '-' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, "'") + '.' + s[1];
 }
-function hhmmss(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
-function hhmm(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+function hhmmss(d) { return d.toLocaleTimeString(LANG === 'de' ? 'de-DE' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+function hhmm(d) { return d.toLocaleTimeString(LANG === 'de' ? 'de-DE' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); }
 function priceDigits(p) { return p >= 1000 ? 2 : p >= 10 ? 2 : p >= 1 ? 3 : 4; }
 function getPath(obj, path) { return path.split('.').reduce((o, k) => (o ? o[k] : undefined), obj); }
 /* Abbrechbares Warten (für den Rundgang) */
@@ -1366,29 +1688,39 @@ const ICONS = {
 };
 const ICON_STYLE = '<style>.s{fill:none;stroke:#5A7A85;stroke-width:1.2}.c{fill:none;stroke:#00E5FF;stroke-width:1.4}.g{fill:none;stroke:#00FF88;stroke-width:1.4}.r{fill:none;stroke:#FF4466;stroke-width:1.4}.m{fill:none;stroke:#FF00FF;stroke-width:1.4}.d{fill:none;stroke:#FF00FF;stroke-width:1.1;stroke-dasharray:2.5 2.5}.f{fill:#00E5FF}.g2{fill:#FFB86C}</style>';
 
-/* Schritt-Figuren (Blaupause) */
+/* Schritt-Figuren (Blaupause) – Beschriftung kommt aus der aktiven Sprache */
 const FIGS = {
-  install: '<rect x="62" y="22" width="96" height="62" class="c"/><path d="M96 84l-6 14h40l-6-14M84 98h52" class="s"/><path d="M110 34v30M100 54l10 10 10-10" class="m"/><text x="110" y="118" class="lbl" text-anchor="middle">WINDOWS 10 / 11</text><path d="M62 108h96M62 104v8M158 104v8" class="s"/>',
-  mt5: '<rect x="20" y="16" width="180" height="84" class="s"/><path d="M20 26h180" class="s"/><path d="M30 80l20-18 14 10 22-26 18 14 20-20" class="c"/><rect x="150" y="30" width="38" height="16" class="m"/><text x="169" y="41" class="lbl" text-anchor="middle">EA</text><rect x="20" y="84" width="180" height="16" class="s"/><text x="28" y="95" class="lbl">HANDEL</text><text x="190" y="95" class="lbl" text-anchor="end">✕</text><rect x="28" y="32" width="46" height="14" class="g"/><text x="51" y="42" class="lbl" text-anchor="middle">ALT+T</text><text x="110" y="118" class="lbl" text-anchor="middle">STRG+T · TOOLBOX</text>',
-  cal: '<path d="M20 14h24M20 14v24" class="m"/><text x="26" y="26" class="lbl">0,0</text><circle cx="140" cy="44" r="7" class="c"/><text x="140" y="47" class="lbl" text-anchor="middle">B</text><circle cx="98" cy="44" r="7" class="c"/><text x="98" y="47" class="lbl" text-anchor="middle">S</text><circle cx="186" cy="96" r="7" class="c"/><text x="186" y="99" class="lbl" text-anchor="middle">X</text><path d="M20 112h166M20 108v8M186 108v8" class="d"/><text x="103" y="108" class="lbl" text-anchor="middle">Δx</text><path d="M206 14v82M202 14h8M202 96h8" class="d"/><text x="214" y="58" class="lbl" text-anchor="end">Δy</text><path d="M20 30h120" class="s"/><path d="M140 30v7" class="s"/>',
-  zeigen: '<circle cx="62" cy="40" r="9" class="c"/><text x="62" y="43" class="lbl" text-anchor="middle">S</text><circle cx="112" cy="40" r="9" class="c"/><text x="112" y="43" class="lbl" text-anchor="middle">B</text><circle cx="172" cy="94" r="9" class="c"/><text x="172" y="97" class="lbl" text-anchor="middle">X</text><path d="M24 100C40 70 46 52 62 40S96 30 112 40s50 30 60 54" class="d"/><path d="M20 92v16l4-3.4 2.8 6 2.8-1.2-2.8-6h5.8z" class="c"/><text x="110" y="120" class="lbl" text-anchor="middle">OHNE KLICK</text>',
-  arm: '<rect x="50" y="28" width="72" height="32" rx="16" class="g"/><circle cx="106" cy="44" r="11" class="f2"/><text x="72" y="48" class="lbl">ARM</text><path d="M140 30h58M140 42h46M140 54h52M140 66h34" class="s"/><path d="M20 84h180" class="d"/><text x="110" y="104" class="lbl" text-anchor="middle">AUTO-TRADING NACH SIGNAL</text>'
+  install: L => '<rect x="62" y="22" width="96" height="62" class="c"/><path d="M96 84l-6 14h40l-6-14M84 98h52" class="s"/><path d="M110 34v30M100 54l10 10 10-10" class="m"/><text x="110" y="118" class="lbl" text-anchor="middle">' + L.win + '</text><path d="M62 108h96M62 104v8M158 104v8" class="s"/>',
+  mt5: L => '<rect x="20" y="16" width="180" height="84" class="s"/><path d="M20 26h180" class="s"/><path d="M30 80l20-18 14 10 22-26 18 14 20-20" class="c"/><rect x="150" y="30" width="38" height="16" class="m"/><text x="169" y="41" class="lbl" text-anchor="middle">EA</text><rect x="20" y="84" width="180" height="16" class="s"/><text x="28" y="95" class="lbl">' + L.handel + '</text><text x="190" y="95" class="lbl" text-anchor="end">✕</text><rect x="28" y="32" width="46" height="14" class="g"/><text x="51" y="42" class="lbl" text-anchor="middle">ALT+T</text><text x="110" y="118" class="lbl" text-anchor="middle">' + L.toolbox + '</text>',
+  cal: () => '<path d="M20 14h24M20 14v24" class="m"/><text x="26" y="26" class="lbl">0,0</text><circle cx="140" cy="44" r="7" class="c"/><text x="140" y="47" class="lbl" text-anchor="middle">B</text><circle cx="98" cy="44" r="7" class="c"/><text x="98" y="47" class="lbl" text-anchor="middle">S</text><circle cx="186" cy="96" r="7" class="c"/><text x="186" y="99" class="lbl" text-anchor="middle">X</text><path d="M20 112h166M20 108v8M186 108v8" class="d"/><text x="103" y="108" class="lbl" text-anchor="middle">Δx</text><path d="M206 14v82M202 14h8M202 96h8" class="d"/><text x="214" y="58" class="lbl" text-anchor="end">Δy</text><path d="M20 30h120" class="s"/><path d="M140 30v7" class="s"/>',
+  zeigen: L => '<circle cx="62" cy="40" r="9" class="c"/><text x="62" y="43" class="lbl" text-anchor="middle">S</text><circle cx="112" cy="40" r="9" class="c"/><text x="112" y="43" class="lbl" text-anchor="middle">B</text><circle cx="172" cy="94" r="9" class="c"/><text x="172" y="97" class="lbl" text-anchor="middle">X</text><path d="M24 100C40 70 46 52 62 40S96 30 112 40s50 30 60 54" class="d"/><path d="M20 92v16l4-3.4 2.8 6 2.8-1.2-2.8-6h5.8z" class="c"/><text x="110" y="120" class="lbl" text-anchor="middle">' + L.noclick + '</text>',
+  arm: L => '<rect x="50" y="28" width="72" height="32" rx="16" class="g"/><circle cx="106" cy="44" r="11" class="f2"/><text x="72" y="48" class="lbl">ARM</text><path d="M140 30h58M140 42h46M140 54h52M140 66h34" class="s"/><path d="M20 84h180" class="d"/><text x="110" y="104" class="lbl" text-anchor="middle">' + L.auto + '</text>'
 };
 const FIG_STYLE = '<style>.s{fill:none;stroke:#4C6E7A;stroke-width:1.1}.c{fill:none;stroke:#00E5FF;stroke-width:1.3}.g{fill:none;stroke:#00FF88;stroke-width:1.3}.m{fill:none;stroke:#FF00FF;stroke-width:1.3}.d{fill:none;stroke:#FF00FF;stroke-width:1;stroke-dasharray:3 3}.f2{fill:rgba(0,255,136,.35);stroke:#00FF88}</style>';
 
 /* =====================================================================
-   Texte und Inhalte aus COPY / PRICING aufbauen
+   Texte und Inhalte aus COPY / PRICING aufbauen – läuft beim Start und bei jedem Sprachwechsel
    ===================================================================== */
+let contentReady = false;
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  document.title = tr('meta.title');
+  const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', tr('meta.desc'));
+  $$('[data-i18n]').forEach(n => { const v = tr(n.dataset.i18n); if (typeof v === 'string') n.textContent = v; });
+  $$('[data-i18n-aria]').forEach(n => { const v = tr(n.dataset.i18nAria); if (typeof v === 'string') n.setAttribute('aria-label', v); });
+  $$('[data-i18n-title]').forEach(n => { const v = tr(n.dataset.i18nTitle); if (typeof v === 'string') n.setAttribute('title', v); });
+  $$('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+}
 function renderContent() {
-  $$('[data-copy]').forEach(n => { const v = getPath(COPY, n.dataset.copy); if (typeof v === 'string') n.textContent = v; });
+  applyStatic();
   // Navigation
-  const nav = $('#nav');
+  const nav = $('#nav'); nav.textContent = '';
   COPY.nav.forEach(([href, label]) => nav.append(el('a', { href, text: label })));
   // Eckdaten
-  const facts = $('#facts');
+  const facts = $('#facts'); facts.textContent = '';
   COPY.hero.fakten.forEach(f => facts.append(el('li', { text: f })));
   // Funktionen
-  const root = $('#fx-root');
+  const root = $('#fx-root'); root.textContent = '';
   let fig = 0;
   COPY.funktionen.gruppen.forEach((g, gi) => {
     const grid = el('ul', { class: 'fx-grid' });
@@ -1397,58 +1729,61 @@ function renderContent() {
       const fi = el('div', { class: 'fi' },
         el('div', { class: 'fx-top' },
           el('div', { class: 'fx-ico' }, svgEl(ICON_STYLE + (ICONS[k.icon] || ''), null, '0 0 52 52')),
-          el('div', null, el('p', { class: 'fx-fig', text: 'FIG. ' + String(fig).padStart(2, '0') }), el('h4', { text: k.titel }))),
+          el('div', null, el('p', { class: 'fx-fig', text: tr('ui.fig') + ' ' + String(fig).padStart(2, '0') }), el('h4', { text: k.titel }))),
         el('p', null, rich(k.text)));
       if (k.note) fi.append(el('p', { class: 'fx-note', text: k.note }));
       if (k.specs && k.specs.length) fi.append(el('ul', { class: 'fx-spec' }, k.specs.map(s => el('li', { text: s }))));
-      grid.append(el('li', { class: 'frame fx rv' + (k.breit ? ' fx-w' : '') }, fi));
+      grid.append(el('li', { class: 'frame fx rv' + (k.breit ? ' fx-w' : '') + (contentReady ? ' in' : '') }, fi));
     });
     root.append(el('section', { class: 'fx-group', 'aria-label': g.titel },
       el('div', { class: 'fx-gh' }, el('span', { class: 'n', text: String.fromCharCode(65 + gi) + ' /' }), el('h3', { text: g.titel }), el('i', { 'aria-hidden': 'true' })),
       grid));
   });
   // Schritte
-  const steps = $('#steps');
+  const steps = $('#steps'); steps.textContent = '';
+  const L = COPY.ablauf.figs;
   COPY.ablauf.schritte.forEach((s, i) => {
     const li = el('li', { class: 'step' },
-      el('div', { class: 'step-fig' }, svgEl(FIG_STYLE + (FIGS[s.fig] || ''), null, '0 0 220 128')),
+      el('div', { class: 'step-fig' }, svgEl(FIG_STYLE + (FIGS[s.fig] ? FIGS[s.fig](L) : ''), null, '0 0 220 128')),
       el('div', { class: 'step-head' }, el('span', { class: 'step-no', text: String(i + 1).padStart(2, '0') }), el('h3', { text: s.titel }), el('span', { class: 'step-tag', text: s.tag.toUpperCase() })));
     if (s.text) li.append(el('p', null, rich(s.text)));
     if (s.punkte) li.append(el('ul', null, s.punkte.map(p => el('li', null, rich(p)))));
     steps.append(li);
   });
   // Prüfkette
-  const chain = $('#chain');
+  const chain = $('#chain'); chain.textContent = '';
   let no = 0;
   COPY.sicherheit.kette.forEach(k => {
     const cls = 'ck' + (k.typ ? ' ' + k.typ : '');
-    const label = k.typ === 'start' ? 'START' : k.typ === 'end' ? 'ERGEBNIS' : 'PRÜFUNG ' + (++no);
+    const label = k.typ === 'start' ? tr('ui.start') : k.typ === 'end' ? tr('ui.result') : tr('ui.check') + ' ' + (++no);
     const li = el('li', { class: cls }, el('span', { class: 'ck-n', text: label }), el('h3', { text: k.t }), el('p', { text: k.d }));
     if (k.nein) li.append(el('span', { class: 'ck-no', text: k.nein }));
     chain.append(li);
   });
-  const extra = $('#sec-extra');
+  const extra = $('#sec-extra'); extra.textContent = '';
   COPY.sicherheit.extras.forEach(([t, d]) => extra.append(el('li', null, el('b', { text: t }), d)));
-  // Preise
+  // Preise, Galerie, Voraussetzungen
   renderPricing();
-  // Echte Screenshots
   renderGallery();
-  // Voraussetzungen
-  const req = $('#req');
+  const req = $('#req'); req.textContent = '';
   COPY.download.req.forEach(([k, v]) => req.append(el('li', null, el('b', { text: k }), el('span', { text: v }))));
+  contentReady = true;
 }
 
-/* Galerie mit echten Screenshots; Klick öffnet die Lightbox (<dialog>, Esc/Klick daneben schließt) */
+/* Galerie mit echten Screenshots */
 function renderGallery() {
-  const gal = $('#gal'), lb = $('#lb'), img = $('#lb-img'), cap = $('#lb-cap');
-  if (!gal) return;
+  const gal = $('#gal'); if (!gal) return;
   gal.textContent = '';
   COPY.screens.bilder.forEach((b, i) => {
-    const btn = el('button', { type: 'button', class: 'shot', 'data-i': i, 'aria-label': b.t + ' – vergrößern' },
+    const btn = el('button', { type: 'button', class: 'shot', 'data-i': i, 'aria-label': b.t + ' – ' + tr('ui.enlarge') },
       el('img', { src: b.src, width: b.w, height: b.h, alt: b.alt, loading: 'lazy', decoding: 'async' }));
     gal.append(el('li', { class: b.cls || null }, el('figure', null, btn, el('figcaption', null, el('b', { text: b.t }), b.cap))));
   });
-  if (!lb || typeof lb.showModal !== 'function') return;   // ohne <dialog>-Unterstützung: Bilder bleiben einfach so sichtbar
+}
+/* Lightbox (<dialog>): Klick vergrößert, Esc/✕/Klick schließt, Fokus kehrt zurück */
+function initLightbox() {
+  const gal = $('#gal'), lb = $('#lb'), img = $('#lb-img'), cap = $('#lb-cap');
+  if (!gal || !lb || typeof lb.showModal !== 'function') return;   // ohne <dialog>: Bilder bleiben einfach sichtbar
   let opener = null;
   gal.addEventListener('click', e => {
     const btn = e.target.closest('.shot'); if (!btn) return;
@@ -1465,37 +1800,38 @@ function renderGallery() {
 
 function renderPricing() {
   const P = PRICING, C = COPY.preise, cur = P.waehrung;
-  const grid = $('#price-grid');
+  const grid = $('#price-grid'); grid.textContent = '';
   const btn = (txt, primary) => el('a', { class: 'btn ' + (primary ? 'btn-primary' : 'btn-ghost'), href: P.link }, el('span', { text: txt }));
   // Preise in Monospace und eindeutig als „7 USD“ (kein Verwechseln von 7 und 1)
   const price = (val, extra) => el('div', { class: 'pc-p' }, el('strong', { text: val + ' ' + cur }), el('span', { text: extra }));
   // Basis
   grid.append(el('li', { class: 'frame pc' }, el('div', { class: 'fi' },
-    el('p', { class: 'pc-k', text: 'Paket 01' }), el('h3', { class: 'pc-n', text: P.basis.name }),
+    el('p', { class: 'pc-k', text: C.paket + ' 01' }), el('h3', { class: 'pc-n', text: C.basisName }),
     price(P.basis.preis, C.einmalig), el('p', { class: 'pc-d', text: C.basisText }),
-    el('ul', { class: 'pc-l' }, P.basis.inklusive.map(t => el('li', { text: t }))),
+    el('ul', { class: 'pc-l' }, C.basisListe.map(x => el('li', { text: x }))),
     btn(C.btnBasis, true))));
   // Einzel-Add-ons
   grid.append(el('li', { class: 'frame pc' }, el('div', { class: 'fi' },
-    el('p', { class: 'pc-k', text: 'Paket 02' }), el('h3', { class: 'pc-n', text: P.addon.name }),
-    price(P.addon.preis, C.je + ' Add-on'),
+    el('p', { class: 'pc-k', text: C.paket + ' 02' }), el('h3', { class: 'pc-n', text: C.addonName }),
+    price(P.addon.preis, C.jeAddon),
     el('p', { class: 'pc-d', text: C.addonText }),
-    el('ul', { class: 'pc-l' }, P.addons.map(([n, d]) => el('li', null, n + ' ', el('small', { text: '– ' + d })))),
+    el('ul', { class: 'pc-l' }, P.addons.map((n, i) => el('li', null, n + ' ', el('small', { text: '– ' + (C.addonInfo[i] || '') })))),
     btn(C.btnAddon, false))));
   // Bundle (mit Lauflicht)
   const einzeln = P.addon.preis * P.bundle.anzahl;
   const pp = price(P.bundle.preis, C.einmalig);
-  if (einzeln > P.bundle.preis) pp.append(el('s', { text: C.statt + ' ' + einzeln + ' ' + cur + ' einzeln' }));
-  grid.append(el('li', { class: 'frame run pc hl' }, el('div', { class: 'fi' },
+  if (einzeln > P.bundle.preis) pp.append(el('s', { text: C.statt + ' ' + einzeln + ' ' + cur + ' ' + C.einzeln }));
+  const bundle = el('li', { class: 'frame run pc hl' }, el('div', { class: 'fi' },
     el('span', { class: 'ribbon', text: C.beliebt }),
-    el('p', { class: 'pc-k', text: 'Paket 03' }), el('h3', { class: 'pc-n', text: P.bundle.name }),
+    el('p', { class: 'pc-k', text: C.paket + ' 03' }), el('h3', { class: 'pc-n', text: C.bundleName }),
     pp, el('p', { class: 'pc-d', text: C.bundleText }),
-    el('ul', { class: 'pc-l' }, el('li', { text: 'Alle ' + P.bundle.anzahl + ' Add-ons: ' + P.addons.map(a => a[0]).join(', ') }), el('li', { text: 'Zusammen mit der Basis: alle 8 Slots aktiv' }), el('li', { text: 'Overlays und Score-Bonus aller Add-ons' })),
-    btn(C.btnBundle, true))));
-  const note = $('#price-note');
-  note.append(el('strong', { text: P.hinweis }), el('span', { text: 'Keys im Format ARI-XXXX-XXXX-XXXXXXXX · Prüfung offline auf deinem Rechner.' }));
+    el('ul', { class: 'pc-l' }, el('li', { text: trf('preise.bundleListe.0', { n: P.bundle.anzahl, liste: P.addons.join(', ') }) }), el('li', { text: C.bundleListe[1] }), el('li', { text: C.bundleListe[2] })),
+    btn(C.btnBundle, true)));
+  grid.append(bundle);
+  if (window.frameIO) window.frameIO.observe(bundle);
+  const note = $('#price-note'); note.textContent = '';
+  note.append(el('strong', { text: C.hinweis }), el('span', { text: C.keyNote }));
 }
-
 /* =====================================================================
    Sternenfeld (Canvas) – ruhig, mit Tiefen-Parallaxe beim Scrollen
    ===================================================================== */
@@ -1559,44 +1895,55 @@ function initStarfield() {
    Leitsätze (rotierend), Navigation, Einblenden
    ===================================================================== */
 function initTagline() {
-  const t = $('#tagline');
-  const list = COPY.taglines;
+  const tEl = $('#tagline');
   let i = 0, hold = false;
-  t.textContent = list[0];
-  const box = t.parentElement;
+  tEl.textContent = COPY.taglines[0];
+  const box = tEl.parentElement;
   box.addEventListener('mouseenter', () => { hold = true; });
   box.addEventListener('mouseleave', () => { hold = false; });
   setInterval(() => {
     if (hold || reduceMotion || document.hidden) return;
-    i = (i + 1) % list.length;
-    t.classList.add('out');
-    setTimeout(() => { t.textContent = list[i]; t.classList.remove('out'); }, 360);
+    i = (i + 1) % COPY.taglines.length;
+    tEl.classList.add('out');
+    setTimeout(() => { tEl.textContent = COPY.taglines[i]; tEl.classList.remove('out'); }, 360);
   }, 4200);
+  window.resetTagline = () => { i = 0; tEl.textContent = COPY.taglines[0]; };
 }
 
 function initNav() {
   const nav = $('#nav'), btn = $('#menu-btn');
-  btn.addEventListener('click', () => {
-    const open = !nav.classList.contains('open');
-    nav.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-  });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menü öffnen'); } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+  const setBtn = open => { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', tr(open ? 'ui.menuClose' : 'ui.menuOpen')); };
+  btn.addEventListener('click', () => { const open = !nav.classList.contains('open'); nav.classList.toggle('open', open); setBtn(open); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); setBtn(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); setBtn(false); btn.focus(); } });
   if (!('IntersectionObserver' in window)) return;
-  const links = $$('a', nav);
-  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  // Links werden bei jedem Sprachwechsel neu gebaut -> immer frisch abfragen
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      links.forEach(a => a.classList.remove('is-active'));
-      const a = map.get(en.target.id);   // Hero (#top) hat keinen Menüpunkt -> nichts markiert
-      if (a) a.classList.add('is-active');
+      if (!en.isIntersecting) return;   // Hero (#top) hat keinen Menüpunkt -> nichts markiert
+      $$('a', nav).forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
-  const hero = document.getElementById('top'); if (hero) io.observe(hero);
+  ['top', 'vorschau', 'screens', 'funktionen', 'ablauf', 'sicherheit', 'preise', 'news'].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
+/* Sprachumschalter DE | EN – Wahl wird (falls möglich) im Browser gemerkt */
+function setLang(l) {
+  if ((l !== 'de' && l !== 'en') || l === LANG) return;
+  LANG = l; COPY = I18N[l];
+  try { localStorage.setItem('ari-lang', l); } catch (e) { /* kein Speicher – Wahl gilt nur bis zum Neuladen */ }
+  try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u.href); } } catch (e) { /* egal */ }
+  safeRun('inhalte', renderContent);
+  if (window.resetTagline) safeRun('leitsatz', window.resetTagline);
+  if (window.i18nCallouts) safeRun('callouts', window.i18nCallouts);
+  if (window.i18nReplica) safeRun('replik', window.i18nReplica);
+  safeRun('news', rerenderNews);
+  safeRun('feed', () => renderFeedState(true));
+  safeRun('hero', renderHero);
+  safeRun('ticker', rerenderTicker);
+}
+function initLang() {
+  $$('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 }
 
 function initReveal() {
@@ -1612,6 +1959,7 @@ function initReveal() {
 function initFramePause() {
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('paused', !en.isIntersecting)));
+  window.frameIO = io;
   $$('.frame.run').forEach(n => io.observe(n));
 }
 </script>
@@ -1667,7 +2015,7 @@ async function startFeed() {
     try {
       const cs = parseBinance(await fetchJSON(host + '/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=' + CONFIG.candles));
       if (cs.length < 40) throw new Error('zu wenig Kerzen');
-      FEED.candles = cs; FEED.kind = 'live'; FEED.source = i === 0 ? 'Binance' : 'Binance (Marktdaten-Spiegel)';
+      FEED.candles = cs; FEED.kind = 'live'; FEED.source = i === 0 ? 'Binance' : 'Binance Vision';
       FEED.restHost = host; FEED.wsUrl = CONFIG.binanceWs[i]; FEED.lastMsg = Date.now();
       FEED.emit('init');
       binanceLive();
@@ -1896,7 +2244,7 @@ function evaluateSignal(cd) {
   buy = clamp(buy, 0, 100); sell = clamp(sell, 0, 100);
   if (buy > sell && buy >= 30) return { direction: 'BUY', strength: buy, reasons: br.trim() };
   if (sell > buy && sell >= 30) return { direction: 'SELL', strength: sell, reasons: sr.trim() };
-  return { direction: 'NONE', strength: Math.max(buy, sell), reasons: (buy > 0 || sell > 0) ? (buy >= sell ? br : sr).trim() : 'Kein klares Signal' };
+  return { direction: 'NONE', strength: Math.max(buy, sell), reasons: (buy > 0 || sell > 0) ? (buy >= sell ? br : sr).trim() : '' };
 }
 
 /* ----- Oszillator-Score (wie trading_panel.py) ----- */
@@ -1987,7 +2335,7 @@ function exhaustion(a, dir, hist) {
   const rng = cd.high - cd.low;
   if (rng > 0) {
     const ratio = dir === 'LONG' ? (cd.high - Math.max(cd.open, cd.close)) / rng : (Math.min(cd.open, cd.close) - cd.low) / rng;
-    if (ratio >= .6) { const s = Math.min(1, (ratio - .4) / .6); tot += s * EXH.W_WICK; sig.push('Docht ' + Math.round(s * 100) + '%'); }
+    if (ratio >= .6) { const s = Math.min(1, (ratio - .4) / .6); tot += s * EXH.W_WICK; sig.push(tr('rp.exh.wick') + ' ' + Math.round(s * 100) + '%'); }
   }
   hist.rsi.push(cd.rsi); hist.px.push(cd.close); if (hist.rsi.length > 14) { hist.rsi.shift(); hist.px.shift(); }
   let dv = 0;
@@ -1997,19 +2345,19 @@ function exhaustion(a, dir, hist) {
     if (dir === 'SHORT' && P[L] < Math.min(...P.slice(0, L)) && R[L] > R[L - 2]) dv = Math.min(1, (R[L] - R[L - 2]) / 20);
   }
   if (!dv && ((dir === 'LONG' && cd.divergence.startsWith('bearish')) || (dir === 'SHORT' && cd.divergence.startsWith('bullish')))) dv = .6;
-  if (dv > 0) { tot += dv * EXH.W_DIV; sig.push('RSI-Divergenz ' + Math.round(dv * 100) + '%'); }
-  if (cd.relVol >= 2.5) { const s = Math.min(1, (cd.relVol - 1.5) / 3.5); tot += s * EXH.W_VOL; sig.push('Volume-Spike ' + Math.round(s * 100) + '%'); }
+  if (dv > 0) { tot += dv * EXH.W_DIV; sig.push(tr('rp.exh.div') + ' ' + Math.round(dv * 100) + '%'); }
+  if (cd.relVol >= 2.5) { const s = Math.min(1, (cd.relVol - 1.5) / 3.5); tot += s * EXH.W_VOL; sig.push(tr('rp.exh.vol') + ' ' + Math.round(s * 100) + '%'); }
   const bw = cd.bbU - cd.bbL;
   if (bw > 0) {
     let s = 0;
     if (dir === 'LONG' && cd.high >= cd.bbU && cd.close < cd.bbU) s = Math.min(1, (cd.high - cd.bbU) / bw + (cd.high - cd.close) / bw);
     if (dir === 'SHORT' && cd.low <= cd.bbL && cd.close > cd.bbL) s = Math.min(1, (cd.bbL - cd.low) / bw + (cd.close - cd.low) / bw);
-    if (s > 0) { tot += s * EXH.W_BB; sig.push('BB-Touch ' + Math.round(s * 100) + '%'); }
+    if (s > 0) { tot += s * EXH.W_BB; sig.push(tr('rp.exh.bb') + ' ' + Math.round(s * 100) + '%'); }
   }
   let rs = 0;
   if (dir === 'LONG' && cd.rsi >= 80) rs = Math.min(1, (cd.rsi - 75) / 20);
   if (dir === 'SHORT' && cd.rsi <= 20) rs = Math.min(1, (25 - cd.rsi) / 20);
-  if (rs > 0) { tot += rs * EXH.W_RSI; sig.push('RSI-Extrem ' + Math.round(rs * 100) + '%'); }
+  if (rs > 0) { tot += rs * EXH.W_RSI; sig.push(tr('rp.exh.rsi') + ' ' + Math.round(rs * 100) + '%'); }
   const pct = Math.round(Math.min(1, tot / EXH.MAX) * 100);
   return { pct, signals: sig };
 }
@@ -2039,7 +2387,7 @@ function drawCandleChart(cv, A, opt) {
   const all = FEED.candles;
   if (all.length < 2) {
     ctx.fillStyle = CH.dim; ctx.font = 'italic 13px "Segoe UI", Inter, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('Warte auf Kursdaten …', w / 2, h / 2); ctx.textAlign = 'left'; return;
+    ctx.fillText(tr('rp.chartWait'), w / 2, h / 2); ctx.textAlign = 'left'; return;
   }
   const axisW = w < 420 ? 62 : 74, left = 8, top = 44, bottom = 20 + (opt.bottomInset || 0);
   const pw = Math.max(40, w - left - axisW), ph = Math.max(60, h - top - bottom);
@@ -2126,7 +2474,7 @@ function drawCandleChart(cv, A, opt) {
   // Legende rechts oben: aktives Overlay + gesperrte Overlays
   ctx.font = 'bold 9.5px "Segoe UI", Inter, sans-serif'; ctx.textAlign = 'right';
   ctx.fillStyle = '#00E5FF'; ctx.fillText('BB', w - 10, 16); ctx.fillRect(w - 10 - ctx.measureText('BB').width - 12, 15, 8, 3);
-  if (w > 470) { ctx.fillStyle = CH.lock; ctx.font = 'italic 9px "Segoe UI", Inter, sans-serif'; ctx.fillText('🔒 VWAP · ICHIMOKU · FIBO · VOL PROFILE als Add-on im Chart', w - 10, 32); }
+  if (w > 470) { ctx.fillStyle = CH.lock; ctx.font = 'italic 9px "Segoe UI", Inter, sans-serif'; ctx.fillText(tr('rp.chartLock'), w - 10, 32); }
   ctx.textAlign = 'left';
 }
 
@@ -2208,6 +2556,20 @@ const RP = {
   cursor: { x: 0, y: 0, on: false }, hist: { rsi: [], px: [] }, cal: null, dpr: 1
 };
 const R = {}; // DOM-Referenzen
+function slotAria(s) { return trf(s.free ? 'rp.slotOn' : 'rp.slotOff', { name: s.name, price: PRICING.addon.preis + ' ' + PRICING.waehrung }); }
+function armText() { return tr(RP.armed ? 'rp.armed' : 'rp.disarmed'); }
+/* Sprachwechsel: zustandsabhängige Texte der Nachbildung neu setzen */
+window.i18nReplica = () => {
+  $$('.ad-slot', R.adSlots).forEach(b => { const s = SLOTS.find(x => x.key === b.dataset.key); if (s) b.setAttribute('aria-label', slotAria(s)); });
+  R.adPop.hidden = true;
+  R.tpArm.textContent = armText();
+  setTourBtn(!!RP.tour);
+  R.mt5Status.textContent = tr(RP.docked ? 'rp.mt5Docked' : 'rp.mt5Feed');
+  const ph = R.tpLog.querySelector('.ph'); if (ph) ph.textContent = tr('rp.noTrade');
+  updateNote();
+  if (RP.A) renderReplica(RP.A); else renderStatus();
+  scheduleChart();
+};
 
 function initReplica() {
   ['rp', 'rp-status', 'rp-cal', 'rp-dock', 'rp-body', 'rp-addons', 'rp-panel', 'rp-mt5', 'strip-addons', 'strip-panel', 'ad-slots', 'ad-count', 'ad-cons', 'ad-pop', 'ad-pop-t', 'ad-pop-d', 'ad-pop-p', 'ad-shop',
@@ -2220,7 +2582,7 @@ function initReplica() {
   SLOTS.forEach(s => {
     const price = PRICING.waehrung + ' ' + PRICING.addon.preis + '.–';
     const b = el('button', { type: 'button', class: 'ad-slot' + (s.free ? ' on' : ''), 'data-key': s.key,
-      'aria-label': s.free ? s.name + ' – aktiv (Basis, gratis)' : s.name + ' – gesperrt, ' + PRICING.addon.preis + ' ' + PRICING.waehrung + '. Details öffnen',
+      'aria-label': slotAria(s),
       'aria-haspopup': s.free ? null : 'dialog' },
       el('span', { class: 's-top' }, el('span', { class: 's-ico', text: s.free ? '✓' : '🔒' }), el('span', { text: s.short })),
       el('span', { class: 's-val', text: s.free ? '…' : price }),
@@ -2241,8 +2603,8 @@ function initReplica() {
   // Popover für gesperrte Slots
   const openPop = (btn, slot) => {
     const pop = R.adPop;
-    if (slot) { R.adPopT.textContent = slot.name; R.adPopD.textContent = slot.tag; R.adPopP.textContent = PRICING.addon.preis + ' ' + PRICING.waehrung + ' einmalig'; }
-    else { R.adPopT.textContent = 'Add-on-Shop'; R.adPopD.textContent = 'Alle ' + PRICING.bundle.anzahl + ' Add-ons im Bundle'; R.adPopP.textContent = PRICING.bundle.preis + ' ' + PRICING.waehrung + ' einmalig'; }
+    if (slot) { R.adPopT.textContent = slot.name; R.adPopD.textContent = tr('rp.slotTags.' + slot.key); R.adPopP.textContent = PRICING.addon.preis + ' ' + PRICING.waehrung + ' ' + tr('rp.once'); }
+    else { R.adPopT.textContent = tr('rp.shop'); R.adPopD.textContent = trf('rp.bundle', { n: PRICING.bundle.anzahl }); R.adPopP.textContent = PRICING.bundle.preis + ' ' + PRICING.waehrung + ' ' + tr('rp.once'); }
     pop.hidden = false;
     const stack = R.rp.classList.contains('is-stack');
     // Layout-Koordinaten (offset*) statt Bildschirm-Pixel: stimmt auch bei skalierter Bühne
@@ -2257,7 +2619,7 @@ function initReplica() {
   R.adSlots.addEventListener('click', e => {
     const b = e.target.closest('.ad-slot'); if (!b) return;
     const s = SLOTS.find(x => x.key === b.dataset.key);
-    if (s.free) { log('BB · Basis-Add-on aktiv · ' + (RP.A ? RP.A.bb.value : '…'), 'c'); return; }
+    if (s.free) { log(trf('rp.log.bbInfo', { v: RP.A ? RP.A.bb.value : '…' }), 'c'); return; }
     openPop(b, s);
     const l = $('#ad-pop-l'); if (e.detail === 0 && l) l.focus();   // per Tastatur geöffnet: Fokus in den Dialog
   });
@@ -2318,16 +2680,16 @@ function applyCollapse() {
 function log(msg, cls) {
   const p = el('p', { class: cls || '', text: hhmmss(new Date()) + '  ' + msg });
   const box = R.tpLog;
-  if (box.firstChild && box.firstChild.textContent === 'Noch kein Trade ausgeführt') box.textContent = '';
+  if (box.firstChild && box.firstChild.classList.contains('ph')) box.textContent = '';
   box.prepend(p);
   while (box.children.length > 4) box.lastChild.remove();
 }
 function setStatus(txt, color) { R.rpStatus.textContent = '● ' + txt; R.rpStatus.style.color = color; }
 function renderStatus() {
   const mode = RP.mode;
-  const stale = FEED.isStale() ? ' | FEED ALT' : '';
+  const stale = FEED.isStale() ? ' | ' + tr('ui.feedOld') : '';
   R.tpStat.textContent = 'Trades: ' + RP.trades + ' | ' + (RP.armed ? 'PAPER ARMED' : 'DISARMED') + ' | ' + mode + stale;
-  R.stPArm.textContent = RP.armed ? 'PAPER' : 'AUS';
+  R.stPArm.textContent = RP.armed ? tr('rp.paper') : tr('rp.off');
   R.stPArm.style.color = RP.armed ? '#FF4466' : '#6C7480';
 }
 function updateNote() {
@@ -2352,7 +2714,7 @@ function renderReplica(A) {
   R.tpGauge.dataset.lvl = String(lvl);
   const fillC = lvl === 3 ? '0,255,136' : lvl === 2 ? '255,215,0' : '0,229,255';
   R.gFill.style.background = 'linear-gradient(90deg, rgba(' + fillC + ',.27), rgb(' + fillC + '), rgba(' + fillC + ',.27))';
-  R.gStatus.textContent = lvl === 3 ? 'TRADE!' : lvl === 2 ? 'Aufbau läuft…' : lvl === 1 ? 'Signal nähert sich…' : 'Warte auf Signale…';
+  R.gStatus.textContent = tr('rp.st')[lvl];
   R.gDir.textContent = g.dir === 'BUY' ? 'LONG' : g.dir === 'SELL' ? 'SHORT' : '---';
   R.gDir.style.color = g.dir === 'BUY' ? '#00FF88' : g.dir === 'SELL' ? '#FF4466' : '#888';
   const rb = Math.round(g.bonus);
@@ -2373,15 +2735,15 @@ function renderReplica(A) {
   });
   // Data Exporter
   const pat = cd.pattern;
-  R.xPatV.textContent = pat === 'none' ? 'Kein Pattern' : PAT_DE[pat] || pat;
+  R.xPatV.textContent = pat === 'none' ? tr('rp.noPattern') : PAT_DE[pat] || pat;
   R.xPatV.style.color = pat.startsWith('bullish') || pat === 'morning_star' || pat === 'inverted_hammer' ? '#00FF88' : (pat.startsWith('bearish') || pat === 'evening_star' || pat === 'shooting_star') ? '#FF4466' : '#E8E8E8';
-  R.xPatD.textContent = cd.divergence === 'bullish_divergence' ? 'Bull. Divergenz' : cd.divergence === 'bearish_divergence' ? 'Bear. Divergenz' : '';
+  R.xPatD.textContent = cd.divergence === 'bullish_divergence' ? tr('rp.divBull') : cd.divergence === 'bearish_divergence' ? tr('rp.divBear') : '';
   const s = A.signal;
   R.eaD.textContent = s.direction; R.eaD.style.color = s.direction === 'BUY' ? '#00FF88' : s.direction === 'SELL' ? '#FF4466' : '#888';
   tweenText(R.eaS, s.strength, 0, v => Math.round(v) + '%');
   R.eaFill.style.width = s.strength + '%';
   R.eaFill.style.background = s.strength >= 30 ? (s.direction === 'SELL' ? '#FF4466' : s.direction === 'BUY' ? '#00FF88' : '#888') : '#888';
-  R.eaWhy.textContent = s.reasons || 'Kein klares Signal';
+  R.eaWhy.textContent = s.reasons || tr('rp.noClear');
   R.eaWhy.title = s.reasons || '';
   const rg = A.regime;
   R.rgVol.textContent = rg.vol; R.rgVol.style.color = { DEAD: '#888', NORMAL: '#E8E8E8', HIGH: '#FFB86C', EXTREME: '#FF4466' }[rg.vol];
@@ -2394,7 +2756,7 @@ function renderReplica(A) {
     R.slotBB.querySelector('.s-val').textContent = A.bb.value;
     R.slotBB.querySelector('.s-bar i').style.width = Math.round(A.bb.score * 100) + '%';
     R.slotBB.querySelector('.s-bar i').style.background = bbc;
-    R.slotBB.title = 'Bollinger Bands · ' + A.bb.value + ' · Richtung ' + A.bb.dir;
+    R.slotBB.title = 'Bollinger Bands · ' + A.bb.value + ' · ' + A.bb.dir;
   }
   const consTxt = A.consDir === 'BUY' ? 'LONG ' + A.consPct + '%' : A.consDir === 'SELL' ? 'SHORT ' + A.consPct + '%' : 'NEUTRAL';
   const consC = A.consDir === 'BUY' ? '#00FF88' : A.consDir === 'SELL' ? '#FF4466' : '#7A828E';
@@ -2418,8 +2780,8 @@ function renderPosition(A) {
     box.className = 'tp-card tp-posx idle';
     R.pxEntry.textContent = '---'; R.pxSize.textContent = '---'; R.pxPnl.textContent = '---'; R.pxPnl.style.color = '#888';
     R.exFill.style.width = '0%'; R.exPct.textContent = '0%'; R.exPct.style.color = '#888';
-    R.exSig.textContent = 'nur im EXIT-HUNTING aktiv'; R.exSig.style.color = '#888';
-    R.tbxRow.classList.remove('open'); R.tbxText.textContent = 'Keine offene Position';
+    R.exSig.textContent = tr('rp.exOnly'); R.exSig.style.color = '#888';
+    R.tbxRow.classList.remove('open'); R.tbxText.textContent = tr('rp.tbxEmpty');
     return;
   }
   const price = A.cd.close, pnl = pnlOf(pos, price), ex = pos.exh || { pct: 0, signals: [] };
@@ -2428,8 +2790,8 @@ function renderPosition(A) {
   const c = ex.pct >= 60 ? '#FF4466' : ex.pct >= 40 ? '#FFB86C' : ex.pct >= 20 ? '#FFD700' : '#888';
   box.className = 'tp-card tp-posx' + (ex.pct >= 60 ? ' close' : ex.pct >= 40 ? ' warn' : '');
   R.exFill.style.width = ex.pct + '%'; R.exFill.style.background = c; R.exPct.textContent = ex.pct + '%'; R.exPct.style.color = c;
-  const st = ex.pct >= 60 ? 'CLOSE!: ' : ex.pct >= 40 ? 'Warnung: ' : '';
-  R.exSig.textContent = st + (ex.signals.length ? ex.signals.slice(0, 3).join(' + ') : 'Kein Signal'); R.exSig.style.color = c;
+  const st = ex.pct >= 60 ? 'CLOSE!: ' : ex.pct >= 40 ? tr('rp.warn') + ': ' : '';
+  R.exSig.textContent = st + (ex.signals.length ? ex.signals.slice(0, 3).join(' + ') : tr('rp.noSignal')); R.exSig.style.color = c;
   R.tbxRow.classList.add('open');
   R.tbxText.textContent = (FEED.source === 'Coinbase' ? 'BTC-USD' : 'BTCUSDT') + '  ' + (pos.dir === 'LONG' ? 'buy' : 'sell') + '  0.01  ' + pos.entry.toFixed(2) + ' → ' + price.toFixed(2) + '  ' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2);
 }
@@ -2445,7 +2807,7 @@ function strategyTick(A) {
     if (A.cd.adx > 25) {
       const down = A.cd.mdi > A.cd.pdi;
       if ((tag === 'BUY' && down) || (tag === 'SELL' && !down)) {
-        if (now - RP.lastBlockLog > 30000) { RP.lastBlockLog = now; log(tag + ' GEBLOCKT · ADX ' + A.cd.adx.toFixed(0) + ' · Trend ' + (down ? 'abwärts' : 'aufwärts') + ' · kein Counter-Trend', 'o'); }
+        if (now - RP.lastBlockLog > 30000) { RP.lastBlockLog = now; log(trf('rp.log.blocked', { dir: tag, adx: A.cd.adx.toFixed(0), trend: tr(down ? 'rp.log.down' : 'rp.log.up') }), 'o'); }
         return;
       }
     }
@@ -2460,7 +2822,7 @@ function strategyTick(A) {
       RP.hist = { rsi: [], px: [] };
       RP.lastSignal = tag; RP.lastTradeAt = Date.now(); RP.trades++;
       setMode('EXIT_HUNTING');
-      log('EA ' + tag + ' @ ' + s.strength + '% · Papier · ' + (s.reasons || ''), tag === 'BUY' ? 'g' : 'r');
+      log(trf('rp.log.entry', { dir: tag, str: s.strength, why: s.reasons || '' }), tag === 'BUY' ? 'g' : 'r');
     }).finally(() => { RP.pending = false; });
     return;
   }
@@ -2470,18 +2832,18 @@ function strategyTick(A) {
   const pnl = pnlOf(pos, A.cd.close), age = (now - pos.t0) / 1000;
   if (pos.ticks < EXIT.MIN_TICKS || age < EXIT.MIN_HOLD_S) return;
   let why = '';
-  if (pnl <= EXIT.LOSS) why = 'STOP-LOSS';
-  else if (pnl >= EXIT.PROFIT) why = 'GEWINNZIEL';
-  else if (pos.ticks > 5 && ((pos.dir === 'LONG' && s.direction === 'SELL') || (pos.dir === 'SHORT' && s.direction === 'BUY'))) why = 'SIGNALWECHSEL';
-  else if (pos.exh.pct >= EXIT.EXH) why = 'EXHAUSTION ' + pos.exh.pct + '%';
-  else if (age >= EXIT.HOLD_S && pnl < EXIT.PROFIT) why = 'MAX. HALTEZEIT';
+  if (pnl <= EXIT.LOSS) why = tr('rp.log.why.sl');
+  else if (pnl >= EXIT.PROFIT) why = tr('rp.log.why.tp');
+  else if (pos.ticks > 5 && ((pos.dir === 'LONG' && s.direction === 'SELL') || (pos.dir === 'SHORT' && s.direction === 'BUY'))) why = tr('rp.log.why.flip');
+  else if (pos.exh.pct >= EXIT.EXH) why = trf('rp.log.why.exh', { p: pos.exh.pct });
+  else if (age >= EXIT.HOLD_S && pnl < EXIT.PROFIT) why = tr('rp.log.why.time');
   if (!why) return;
   RP.pending = true;
   enqueue(async () => {
     if (RP.docked && RP.calibrated) await clickAt(R.tbxX, true);
     const price = RP.A ? RP.A.cd.close : A.cd.close, fin = pnlOf(pos, price);
     RP.pos = null; setMode('TREND_HUNTING');
-    log('AUSSTIEG · ' + why + ' · ' + (fin >= 0 ? '+' : '') + fin.toFixed(1) + ' Pkt. · Papier', fin >= 0 ? 'g' : 'r');
+    log(trf('rp.log.exit', { why, pnl: (fin >= 0 ? '+' : '') + fin.toFixed(1) }), fin >= 0 ? 'g' : 'r');
     if (RP.A) renderPosition(RP.A);
   }).finally(() => { RP.pending = false; });
 }
@@ -2538,22 +2900,22 @@ async function clickAt(node, click) { const pt = ptOf(node); await glide(pt); ri
 async function setDock(on, tok) {
   if (on === RP.docked) return;
   if (on) {
-    setStatus('DOCKING', '#00E5FF'); R.mt5Status.textContent = 'Suche MT5...';
+    setStatus('DOCKING', '#00E5FF'); R.mt5Status.textContent = tr('rp.mt5Search');
     await sleep(reduceMotion ? 200 : 950); check(tok);
     RP.docked = true;
     R.rpDock.setAttribute('aria-pressed', 'true'); R.rpMt5.classList.add('docked');
-    R.mt5Status.textContent = '✓ Gedockt: MT5 · schematisch';
+    R.mt5Status.textContent = tr('rp.mt5Docked');
     R.oc.hidden = false; R.tbx.hidden = false; R.mt5Tag.hidden = false; R.origin.classList.add('on');
     setStatus('MT5 DOCKED', '#00FF88');
-    log('DOCK · MT5 angedockt und festgehalten', 'c');
+    log(tr('rp.log.dock'), 'c');
   } else {
     RP.docked = false;
     R.rpDock.setAttribute('aria-pressed', 'false'); R.rpMt5.classList.remove('docked');
-    R.mt5Status.textContent = 'Chart aus Datenfeed · DOCK holt MT5';
+    R.mt5Status.textContent = tr('rp.mt5Feed');
     R.oc.hidden = true; R.tbx.hidden = true; R.mt5Tag.hidden = true; R.origin.classList.remove('on');
     R.rpCursor.classList.remove('on'); clearCal();
     setStatus('READY', '#00FF88');
-    log('DOCK aus · eingebauter Chart aktiv', '');
+    log(tr('rp.log.undock'), '');
   }
   scheduleChart();
   if (window.relayoutCallouts) window.relayoutCallouts();
@@ -2566,7 +2928,7 @@ function calTable(dpr) {
   if (!g) {
     g = svgNode('g', { class: 'ctab fade' });
     g.append(svgNode('rect', { class: 'cbox', x: 10, y: 96, width: 236, height: 24 }));
-    const t = svgNode('text', { class: 'cdt', x: 18, y: 112 }); t.textContent = 'NULLPUNKT 0,0 · DPI ' + Math.round(dpr * 100) + ' %';
+    const t = svgNode('text', { class: 'cdt', x: 18, y: 112 }); t.textContent = trf('rp.calHead', { dpi: Math.round(dpr * 100) });
     g.append(t); R.calSvg.append(g);
   }
   return g;
@@ -2586,7 +2948,7 @@ async function doCalibrate(tok) {
   if (!RP.docked) await setDock(true, tok);
   check(tok);
   setStatus('CALIBRATING...', '#FF00FF');
-  log('CAL · Nullpunkt = MT5 oben links · BUY, SELL, X anklicken', 'c');
+  log(tr('rp.log.cal'), 'c');
   clearCal();
   const dpr = window.devicePixelRatio || 1;
   R.calSvg.append(svgNode('circle', { class: 'cp fade', cx: 0, cy: 0, r: 14 }));
@@ -2602,39 +2964,39 @@ async function doCalibrate(tok) {
   }
   RP.calibrated = true; RP.cal = pts;
   setStatus('CALIBRATED', '#00FF88');
-  log('CALIBRATED · 3 Punkte relativ zum Nullpunkt · DPI ' + Math.round(dpr * 100) + ' %', 'g');
+  log(trf('rp.log.calOk', { dpi: Math.round(dpr * 100) }), 'g');
   setTimeout(() => { if (RP.calibrated) clearCal(); }, 3600);
 }
 async function doZeigen(tok) {
-  if (!RP.calibrated) { log('ZEIGEN: Nicht kalibriert! Erst CAL drücken.', 'r'); return; }
+  if (!RP.calibrated) { log(tr('rp.log.showNoCal'), 'r'); return; }
   if (!RP.docked) await setDock(true, tok);
   for (const node of [R.ocBuy, R.ocSell, R.tbxX]) { check(tok); await clickAt(node, false); }
-  log('ZEIGEN OK · BUY ✓ SELL ✓ X ✓ · ohne Klick', 'c');
+  log(tr('rp.log.showOk'), 'c');
 }
 async function doTest(kind) {
   const K = kind.toUpperCase();
-  if (!RP.calibrated) { log('TEST ' + K + ': Nicht kalibriert! Erst CAL drücken.', 'r'); return; }
+  if (!RP.calibrated) { log(trf('rp.log.testNoCal', { k: K }), 'r'); return; }
   if (!RP.docked) await setDock(true);
   await clickAt(kind === 'buy' ? R.ocBuy : kind === 'sell' ? R.ocSell : R.tbxX, true);
-  log('TEST ' + K + ' · Klickweg OK · Vorschau: kein Auftrag', kind === 'buy' ? 'g' : kind === 'sell' ? 'r' : 'o');
+  log(trf('rp.log.testOk', { k: K }), kind === 'buy' ? 'g' : kind === 'sell' ? 'r' : 'o');
 }
 function setArm(on) {
   if (on && !RP.calibrated) {
-    R.tpArm.textContent = 'FEHLT KALIBRIERUNG - Erst CAL!';
-    log('ARM: Nicht kalibriert – erst CAL drücken.', 'r');
-    setTimeout(() => { if (!RP.armed) R.tpArm.textContent = 'DISARMED - Klicken zum Aktivieren'; }, 2400);
+    R.tpArm.textContent = tr('rp.missingCal');
+    log(tr('rp.log.armNoCal'), 'r');
+    setTimeout(() => { if (!RP.armed) R.tpArm.textContent = tr('rp.disarmed'); }, 2400);
     return;
   }
   RP.armed = on;
   R.tpArm.setAttribute('aria-pressed', String(on));
-  R.tpArm.textContent = on ? 'PAPER ARMED - SIMULIERTER HANDEL' : 'DISARMED - Klicken zum Aktivieren';
-  if (!on && RP.pos) { RP.pos = null; setMode('TREND_HUNTING'); if (RP.A) renderPosition(RP.A); log('Papier-Position verworfen', 'o'); }
-  log(on ? 'ARM · Papier-Modus: Einstiege nur simuliert' : 'DISARMED · Auto-Trading aus', on ? 'o' : '');
+  R.tpArm.textContent = armText();
+  if (!on && RP.pos) { RP.pos = null; setMode('TREND_HUNTING'); if (RP.A) renderPosition(RP.A); log(tr('rp.log.dropped'), 'o'); }
+  log(tr(on ? 'rp.log.armOn' : 'rp.log.armOff'), on ? 'o' : '');
   renderStatus();
 }
 function setTourBtn(on) {
   R.btnTour.setAttribute('aria-pressed', String(on));
-  R.btnTour.textContent = on ? 'Rundgang läuft – stoppen' : 'Rundgang starten';
+  R.btnTour.textContent = tr(on ? 'ui.tourRun' : 'ui.tourStart');
 }
 function stopTour() {
   if (!RP.tour) return;
@@ -2647,7 +3009,7 @@ function resetReplica() {
   RP.calibrated = false; RP.cal = null; clearCal();
   if (RP.docked) setDock(false);
   R.rpCursor.classList.remove('on');
-  R.tpLog.textContent = ''; R.tpLog.append(el('p', { text: 'Noch kein Trade ausgeführt' }));
+  R.tpLog.textContent = ''; R.tpLog.append(el('p', { class: 'ph', text: tr('rp.noTrade') }));
   setStatus('READY', '#00FF88');
 }
 async function runTour() {
@@ -2678,32 +3040,34 @@ function scheduleHero() {
 /* =====================================================================
    HERO-KARTE, FEED-STATUS
    ===================================================================== */
-const TICK = { open: {}, src: '' };
+const TICK = { open: {}, src: '', last: {} };
 function renderHero() {
   const last = FEED.last(); if (!last) return;
   const range = drawHeroChart($('#hero-chart'), $('#lc-dot'));
-  $('#lc-price').textContent = fmtDE(last.c, 2) + ' $';
+  $('#lc-price').textContent = LANG === 'de' ? fmtDE(last.c, 2) + ' $' : '$' + fmtDE(last.c, 2);
   const chg = $('#lc-chg');
   const open24 = FEED.source.startsWith('Binance') ? TICK.open.BTCUSDT : null;
   let pct, label;
-  if (open24 > 0) { pct = (last.c - open24) / open24 * 100; label = ' · 24 Std.'; }
-  else { const first = FEED.candles[Math.max(0, FEED.candles.length - CONFIG.candles)]; pct = (last.c - first.o) / first.o * 100; label = ' · ' + Math.min(CONFIG.candles, FEED.candles.length) + ' Min.'; }
+  if (open24 > 0) { pct = (last.c - open24) / open24 * 100; label = ' · ' + tr('ui.h24'); }
+  else { const first = FEED.candles[Math.max(0, FEED.candles.length - CONFIG.candles)]; pct = (last.c - first.o) / first.o * 100; label = ' · ' + Math.min(CONFIG.candles, FEED.candles.length) + ' ' + tr('ui.min'); }
   chg.textContent = (pct >= 0 ? '▲ +' : '▼ ') + fmtDE(pct, 2) + ' %' + label;
   chg.className = 'lc-chg ' + (pct >= 0 ? 'up' : 'dn');
-  if (range) $('#lc-range').textContent = 'Spanne: ' + fmtDE(range.lo, 0) + ' – ' + fmtDE(range.hi, 0);
+  if (range) $('#lc-range').textContent = tr('ui.lcRange') + ': ' + fmtDE(range.lo, 0) + ' – ' + fmtDE(range.hi, 0);
 }
-function renderFeedState() {
+function renderFeedState(force) {
   const fs = $('#feed-state'), badge = $('#lc-badge'), src = $('#lc-src');
   let txt;
-  if (FEED.kind === 'none') txt = 'verbinde …';
-  else if (FEED.kind === 'sim') txt = 'Simulation (keine Live-Kurse erreichbar)';
-  else txt = FEED.source + ' · ' + (FEED.transport || 'REST') + (FEED.isStale() ? ' · FEED ALT' : ' · live');
-  if (fs.dataset.t !== txt) { fs.dataset.t = txt; fs.textContent = 'Feed: '; fs.append(el('b', { text: txt })); }
-  $('.lc-sym').textContent = FEED.kind === 'sim' ? 'SIMULIERTER KURS · ZEITRAFFER' : FEED.source === 'Coinbase' ? 'BTC / USD · 1 MIN' : 'BTC / USDT · 1 MIN';
-  if (FEED.kind === 'sim') { badge.className = 'badge sim'; badge.textContent = 'SIMULATION'; }
-  else if (FEED.kind === 'live' && !FEED.isStale()) { badge.className = 'badge live'; badge.textContent = 'LIVE'; }
-  else if (FEED.kind === 'live') { badge.className = 'badge'; badge.textContent = 'VERZÖGERT'; }
-  src.textContent = 'Quelle: ' + (FEED.source || '–') + (FEED.lastMsg ? ' · ' + hhmmss(new Date(FEED.lastMsg)) : '');
+  if (FEED.kind === 'none') txt = tr('ui.feedConnecting');
+  else if (FEED.kind === 'sim') txt = tr('ui.feedSim');
+  else txt = FEED.source + ' · ' + (FEED.transport || 'REST') + ' · ' + (FEED.isStale() ? tr('ui.feedOld') : tr('ui.feedLive'));
+  if (force || fs.dataset.t !== txt) { fs.dataset.t = txt; fs.textContent = tr('ui.feed') + ': '; fs.append(el('b', { text: txt })); }
+  $('.lc-sym').textContent = tr(FEED.kind === 'sim' ? 'ui.lcSymSim' : FEED.source === 'Coinbase' ? 'ui.lcSymCb' : 'ui.lcSym');
+  if (FEED.kind === 'sim') { badge.className = 'badge sim'; badge.textContent = tr('ui.badgeSim'); }
+  else if (FEED.kind === 'live' && !FEED.isStale()) { badge.className = 'badge live'; badge.textContent = tr('ui.badgeLive'); }
+  else if (FEED.kind === 'live') { badge.className = 'badge'; badge.textContent = tr('ui.badgeDelayed'); }
+  else { badge.className = 'badge'; badge.textContent = tr('ui.badgeConnect'); }
+  if (!FEED.last()) { $('#lc-chg').textContent = tr('ui.lcConnect'); $('#lc-range').textContent = tr('ui.lcRange') + ': –'; }
+  src.textContent = tr('ui.lcSource') + ': ' + (FEED.source || '–') + (FEED.lastMsg ? ' · ' + hhmmss(new Date(FEED.lastMsg)) : '');
 }
 
 /* ----- Daten → Analyse → Anzeige ----- */
@@ -2732,11 +3096,12 @@ function onFeed(type) {
 function setTick(sym, last, open, pct) {
   const node = $('.tk[data-sym="' + sym + '"]'); if (!node || !(last > 0)) return;
   if (open > 0) TICK.open[sym] = open;
+  TICK.last[sym] = { last, pct };
   const p = node.querySelector('.tk-p'), c = node.querySelector('.tk-c');
   const txt = fmtDE(last, priceDigits(last));
   if (p.textContent !== txt) { p.textContent = txt; node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash'); }
   if (Number.isFinite(pct)) { c.textContent = (pct >= 0 ? '+' : '') + fmtDE(pct, 2) + ' %'; c.className = 'tk-c ' + (pct >= 0 ? 'up' : 'dn'); }
-  node.setAttribute('aria-label', sym.replace('USDT', '') + ' ' + txt + ' US-Dollar, 24 Stunden ' + (Number.isFinite(pct) ? fmtDE(pct, 2) + ' Prozent' : ''));
+  node.setAttribute('aria-label', trf('ui.tickAria', { sym: sym.replace('USDT', ''), price: txt, pct: Number.isFinite(pct) ? fmtDE(pct, 2) : '–' }));
 }
 async function pollTicker() {
   let ok = false;
@@ -2753,7 +3118,13 @@ async function pollTicker() {
     ok = res.some(r => r.status === 'fulfilled');
     if (ok) TICK.src = 'Coinbase';
   }
-  $('#ticker').title = ok ? 'Kurse: ' + TICK.src + ' · 24-Stunden-Veränderung' : 'Kurse gerade nicht erreichbar';
+  TICK.ok = ok;
+  $('#ticker').title = ok ? trf('ui.tickerTitle', { src: TICK.src }) : tr('ui.tickerOff');
+}
+/* Sprachwechsel: Ticker mit den zuletzt bekannten Werten neu formatieren */
+function rerenderTicker() {
+  Object.keys(TICK.last).forEach(sym => { const v = TICK.last[sym]; const node = $('.tk[data-sym="' + sym + '"] .tk-p'); if (node) node.textContent = ''; setTick(sym, v.last, 0, v.pct); });
+  $('#ticker').title = TICK.ok ? trf('ui.tickerTitle', { src: TICK.src }) : tr('ui.tickerOff');
 }
 function tickerFromFeed() {
   // BTC im Ticker live aus dem Kerzen-Feed (nur echte Binance-Daten)
@@ -2776,16 +3147,16 @@ function safeUrl(u) { try { const x = new URL(String(u)); return x.protocol === 
 function parseRssDate(s) { if (!s) return NaN; const t = Date.parse(String(s).replace(' ', 'T') + (/(Z|[+-]\d\d:?\d\d)$/.test(s) ? '' : 'Z')); return Number.isFinite(t) ? t : Date.parse(s); }
 function relTime(t) {
   const m = Math.max(0, Math.round((Date.now() - t) / 60000));
-  if (m < 1) return 'gerade eben';
-  if (m < 60) return 'vor ' + m + ' Min.';
-  const h = Math.round(m / 60); if (h < 24) return 'vor ' + h + ' Std.';
-  const d = Math.round(h / 24); return 'vor ' + d + (d === 1 ? ' Tag' : ' Tagen');
+  if (m < 1) return tr('ui.now');
+  if (m < 60) return trf('ui.minAgo', { n: m });
+  const h = Math.round(m / 60); if (h < 24) return trf('ui.hAgo', { n: h });
+  const d = Math.round(h / 24); return trf(d === 1 ? 'ui.dAgo' : 'ui.dsAgo', { n: d });
 }
 function cleanItem(n) {
   const title = decodeEntities(String(n.title || '')).replace(/\s+/g, ' ').trim().slice(0, 220);
   const url = safeUrl(n.url), src = decodeEntities(String(n.src || '')).trim().slice(0, 40);
   if (!title || !url) return null;
-  return { title, url, src: src || 'Quelle', time: Number.isFinite(n.time) ? n.time : NaN };
+  return { title, url, src: src || '–', time: Number.isFinite(n.time) ? n.time : NaN };
 }
 async function loadNews() {
   for (const s of CONFIG.news) {
@@ -2802,23 +3173,31 @@ async function loadNews() {
   newsFailed();
   return false;
 }
-function renderNews(items, via) {
+const NEWS = { items: null, via: '', at: 0 };
+let pulseMode = 'tag';
+function rerenderNews() { if (NEWS.items) renderNews(NEWS.items, NEWS.via, true); else if (NEWS.failed) newsFailed(); else if (pulseMode === 'tag') fillPulse(COPY.taglines.map(x => ({ text: x, src: 'AriTrainee' }))); }
+function renderNews(items, via, keepTime) {
+  if (!keepTime) { NEWS.items = items; NEWS.via = via; NEWS.at = Date.now(); NEWS.failed = false; }
+  const loc = LANG === 'de' ? 'de-DE' : 'en-GB';
   const list = $('#news-list');
   list.textContent = ''; list.hidden = false; list.setAttribute('aria-busy', 'false');
   items.slice(0, 9).forEach(n => {
-    const time = Number.isFinite(n.time) ? el('time', { datetime: new Date(n.time).toISOString(), title: new Date(n.time).toLocaleString('de-DE'), text: relTime(n.time) }) : null;
+    const time = Number.isFinite(n.time) ? el('time', { datetime: new Date(n.time).toISOString(), title: new Date(n.time).toLocaleString(loc), text: relTime(n.time) }) : null;
     list.append(el('li', { class: 'nw' }, el('a', { href: n.url, target: '_blank', rel: 'noopener noreferrer' },
       el('span', { class: 'nw-m' }, el('span', { class: 'nw-s', text: n.src }), time),
       el('span', { class: 'nw-t', lang: 'en', text: n.title }),
-      el('span', { class: 'nw-x', text: 'Artikel öffnen ↗ (neuer Tab)' }))));
+      el('span', { class: 'nw-x', text: tr('ui.newsOpen') }))));
   });
-  $('#news-info').textContent = COPY.news.quelle + ': ' + via + ' · geladen ' + hhmm(new Date()) + ' · Schlagzeilen im Original (Englisch)';
-  fillPulse(items.map(n => ({ text: n.title, src: n.src, url: n.url })));
+  $('#news-info').textContent = COPY.news.quelle + ': ' + via + ' · ' + tr('ui.newsLoaded') + ' ' + hhmm(new Date(NEWS.at)) + ' · ' + tr('ui.newsOriginal');
+  if (!keepTime || pulseMode !== 'news') fillPulse(items.map(n => ({ text: n.title, src: n.src, url: n.url })));
+  pulseMode = 'news';
 }
 function newsFailed() {
+  if (NEWS.items) return;   // schon geladene Schlagzeilen bleiben stehen, wenn eine Aktualisierung scheitert
+  NEWS.failed = true;
   const list = $('#news-list'); list.textContent = ''; list.hidden = true; list.setAttribute('aria-busy', 'false');
   $('#news-info').textContent = COPY.news.fehler;
-  fillPulse(COPY.taglines.map(t => ({ text: t, src: 'AriTrainee' })));
+  fillPulse(COPY.taglines.map(x => ({ text: x, src: 'AriTrainee' }))); pulseMode = 'tag';
 }
 function fillPulse(entries) {
   const track = $('#pulse-track');
@@ -2878,11 +3257,12 @@ function initCallouts() {
     add('path', { class: 'tip', d });
   }
   function drawDims(rel, rpR) {
-    const cols = [[R.rpAddons.hidden ? R.stripAddons : R.rpAddons, R.rpAddons.hidden ? 'ADD-ONS' : 'ADD-ON-LEISTE'], [R.rpPanel.hidden ? R.stripPanel : R.rpPanel, R.rpPanel.hidden ? 'PANEL' : 'TRADING PANEL'], [R.rpMt5, 'MT5 CONTAINER']];
+    const D = tr('rp.dims');
+    const cols = [[R.rpAddons.hidden ? R.stripAddons : R.rpAddons, R.rpAddons.hidden ? D.addonsS : D.addons, D.addonsS], [R.rpPanel.hidden ? R.stripPanel : R.rpPanel, R.rpPanel.hidden ? D.panelS : D.panel, D.panelS], [R.rpMt5, D.mt5, D.mt5S]];
     const y = rpR.y + rpR.h + 18;
-    cols.forEach(([node, label]) => {
+    cols.forEach(([node, label, short]) => {
       const r = rel(node.getBoundingClientRect()); if (r.w < 8) return;
-      if (r.w < label.length * 7.1 + 34) label = ({ 'ADD-ON-LEISTE': 'ADD-ONS', 'TRADING PANEL': 'PANEL', 'MT5 CONTAINER': 'MT5' })[label] || label;
+      if (r.w < label.length * 7.1 + 34) label = short;
       const x1 = r.x, x2 = r.x + r.w, tw = label.length * 7.1, mid = (x1 + x2) / 2, showT = r.w > tw + 34;
       add('path', { class: 'dm', d: 'M' + P(x1, rpR.y + rpR.h - 6) + 'V' + (y + 6) + 'M' + P(x2, rpR.y + rpR.h - 6) + 'V' + (y + 6) });
       add('path', { class: 'dm', d: showT ? 'M' + P(x1, y) + 'H' + (mid - tw / 2 - 6) + 'M' + P(mid + tw / 2 + 6, y) + 'H' + x2 : 'M' + P(x1, y) + 'H' + x2 });
@@ -2987,6 +3367,11 @@ function initCallouts() {
   }
   let raf = 0;
   window.relayoutCallouts = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; safeRun('callouts', layout); }); };
+  // Sprachwechsel: Texte der Erklärungen tauschen, dann neu anordnen (Höhen ändern sich)
+  window.i18nCallouts = () => {
+    items.forEach((li, i) => { const c = COPY.callouts[i]; if (!c) return; li.querySelector('.co-t').textContent = c.t; li.querySelector('.co-d').textContent = c.d; });
+    safeRun('callouts', layout);
+  };
   new ResizeObserver(window.relayoutCallouts).observe(stage);
   window.addEventListener('resize', window.relayoutCallouts, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(window.relayoutCallouts);
@@ -3010,10 +3395,14 @@ function initCallouts() {
    ===================================================================== */
 function init() {
   safeRun('inhalte', renderContent);
+  safeRun('sprache', initLang);
+  safeRun('lightbox', initLightbox);
   safeRun('sterne', initStarfield);
   safeRun('leitsatz', initTagline);
   safeRun('navigation', initNav);
   safeRun('replik', initReplica);
+  safeRun('replik-texte', window.i18nReplica);
+  safeRun('feed', () => renderFeedState(true));
   safeRun('callouts', initCallouts);
   safeRun('einblenden', initReveal);
   safeRun('lauflicht', initFramePause);
