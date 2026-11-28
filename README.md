@@ -8,7 +8,7 @@
 
 # AriTrainee – Webseite
 
-Info- und Vorstellungsseite für **AriTrainee**, das Trading-Training-System von NovaMind Studios.
+Info- und Vorstellungsseite für **AriTrainee**, das Trading-Training-System von NovaMind Studio.
 
 - Eine einzige Datei: `index.html` (HTML, CSS und JavaScript inline)
 - Live-Kurse von Binance mit Coinbase als Ausweichquelle, News über CoinDesk RSS, ohne API-Key
